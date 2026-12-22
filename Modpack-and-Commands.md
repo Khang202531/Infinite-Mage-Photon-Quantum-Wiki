@@ -74,7 +74,7 @@
 | `/im halo <CONCEPT>` | 司法光輪の源泉概念を設定・切替 |
 | `/im incarnation <DOMINION_OF_ORIGIN\|EARTHBOUND_SPIRIT\|VANISHING>` | 化身術を直接発動 |
 | `/im underworld [target]` | 現在チャンクへ魔界オーバーレイを展開 |
-| `/im timeprison <1\|2\|4\|9\|12>` | 正典5コードから時獄コードを設定し 0.666秒時獄を発動 |
+| `/im timeprison <1..12>` | 全12コード（1〜12時）から時獄コードを設定し 0.666秒時獄を発動 |
 | `/im schema <0..5> <NODE>` | スキーマスロットへノードを配置 |
 | `/im exam` | 公認試験を開始 |
 | `/im fairy <CONCEPT>` | 第4天の妖精概念を設定 |
