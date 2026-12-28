@@ -7,8 +7,8 @@
 ## 1. MODパック互換性への配慮
 
 * **鉱石辞書（`#c:*` 共通タグ）**: **全15種のレシピ**（1.21.1 単数形 `data/infinitemage/recipe/`）は NeoForge 共通タグを使用しています。
-* **Mixin 構成**: サーバー／共通側は `LivingEntityTimeMixin` と `ProjectileTimeMixin`（ロックゼロの `@Unique` フィールド方式）、クライアント専用に `ClientLevelTimeMixin` の**計3ファイル**。非プレイヤーの時間倍率・他プレイヤーの公開状態・高頻度戦闘状態はそれぞれ専用ペイロード（`SyncEntityTimePayload`, `SyncPublicMageVisualPayload`, `SyncFastMageStatePayload`）で差分同期され、アイドル時帯域を大幅に削減しています。
-* **Fabulous! / Iris シェーダー互換 & 性能**: `VfxRenderTypes` は `TRANSLUCENT_TARGET` を指定し、不透明エンティティパス中のカスタム RenderType 割り込みや `endBatch` を排除。フラスタムカリング・LOD二乗距離分割・スカラー演算でゼロGC化しています。
+* **Mixin 構成**: サーバー／共通側4ファイル（`LivingEntityTimeMixin`, `ProjectileTimeMixin`, `ServerLevelTimeMixin`, `ServerGamePacketListenerImplAccessor`）＋クライアント専用3ファイル（`ClientLevelTimeMixin`, `PlayerModelCastMixin`, `TimePrisonAudioMixin`）の**計7ファイル**。非プレイヤーの時間倍率・他プレイヤーの公開状態・高頻度戦闘状態・VFXは専用ペイロード（`SyncEntityTimePayload`, `SyncPublicMageVisualPayload`, `SyncFastMageStatePayload`, `SyncVisualEffectPayload`）で差分・`VarInt`圧縮同期（プロトコル v4）され、`VfxBroadcastAggregator` が帯域を抑制します。
+* **Fabulous! / Iris シェーダー互換 & 性能**: `VfxRenderTypes` は `TRANSLUCENT_TARGET` を指定し、6種のGLSLコアシェーダー（`photon_core`, `energy_beam`, `space_distortion`, `shockwave_ring`, `slash_ribbon`, `magic_circle_holo`）は Iris/Oculus 導入時に自動フォールバックします。1024×1024 `vfx_atlas.png`、ロックフリーゼロGC SoAパーティクルエンジン、適応型VFXガバナーで高密度戦闘でも安定したフレームペースを維持します。
 
 ---
 
@@ -26,9 +26,13 @@
 | `enableLawsAndHalo` | `true` | bool | 律法・司法光輪・化身術の有効化 |
 | `enableUnderworldAndTimePrison` | `true` | bool | 魔界・0.666秒時獄の有効化 |
 | `maxSniperRangeBlocks` | `256` | 32〜500 | スナイパー型ゾーンの最大射程（ブロック） |
-| `magicleRegenPerTick` | `2.5` | 0.1〜100.0 | 1 tick あたりの基本マジクル自然回復量 |
+| `magicleRegenPerTick` | `2.0` | 0.1〜100.0 | 1 tick あたりの基本マジクル自然回復量 |
 | `globalSpellDamageMultiplier` | `1.0` | 0.1〜5.0 | 全魔法ダメージ倍率 |
+| `maxSpellPowerMultiplier` | `3.5` | 1.0〜6.0 | 合成魔法威力倍率の上限 |
+| `maxDamageReductionCap` | `0.65` | 0.25〜0.80 | 防御系軽減率の合算上限 |
+| `maxActiveCompanions` | `2` | 1〜6 | 同時同行可能な原作キャラクター上限 |
 | `allowTerrainDestruction` | `true` | bool | 破壊系魔法によるブロック破壊許可 |
+| `autoOpenZoneOnCast` | `true` | bool | 未展開詠唱時の自動ゾーン展開（+3 tick 即興ペナルティ） |
 | `enableNaturalSpiritSpots` | `true` | bool | 精スポット生成の有効化 |
 | `enableOverworldLandmarks` | `true` | bool | 標準 `ArcaneLandmarkStructure`（学院前哨基地・精霊聖域・流浪の塔・次元祠）の生成許可 |
 
@@ -37,6 +41,7 @@
 | 設定項目 | 初期値 | 説明 |
 | :--- | :---: | :--- |
 | `enableHud` | `true` | HUD パネルの表示 ON/OFF |
+| `hideIdleHud` | `true` | 非戦闘・変化なしの待機時に HUD を完全非表示 |
 | `compactIdleHud` | `true` | 非戦闘・ゾーンOFF・満タン時の1行スリムピル縮小表示 ON/OFF |
 | `hudOffsetX` / `hudOffsetY` | `8` / `8` | HUD 表示位置の X/Y オフセット |
 | `hudScale` | `1.0` | HUD スケール（0.5〜2.0） |
@@ -45,6 +50,16 @@
 | `vfxIntensity` | `1.0` | 3D魔法VFX密度倍率（**`0.0〜2.0`**。`0.0` で加算3D VFXを完全停止、専用3Dエンティティモデルは可視維持） |
 | `enableCameraShake` | `true` | カメラシェイク ON/OFF |
 | `enableScreenFlash` | `true` | フラッシュ・集中線・点滅リム・FOVパンチの ON/OFF（`false` で完全静止） |
+| `vfxQuality` | `HIGH` | VFXパーティクル・光学密度プリセット（`LOW`/`MEDIUM`/`HIGH`/`ULTRA`） |
+| `enableCustomShaders` | `true` | カスタムGLSLコアシェーダー有効化（Iris/Oculus下では自動無効） |
+| `enableFirstPersonHandVfx` | `true` | 一人称マジカルアクション手姿勢＆掌集束VFX |
+| `enableThirdPersonPoses` | `true` | 三人称・マルチプレイの詠唱ポーズ |
+| `enableEyeGlow` | `true` | 詠唱・超越状態での発光瞳 |
+| `enableTimePrisonAudioDuck` | `true` | 0.666秒時獄中の環境音ダッキング |
+| `enableScreenDistortion` | `true` | 光学グレア・スナイパースコープ・時獄オーバーレイ |
+| `enableAdaptiveVfxBudget` | `true` | 高負荷戦闘時に装飾VFX密度を自動調整しフレームペースを保護 |
+| `adaptiveTargetFps` | `60` | 適応型VFXガバナーの目標FPS（30〜240） |
+| `enableVfxBloomHalo` | `true` | 光子コア周囲のHDR風アウターブルームハロー |
 
 ---
 
@@ -72,11 +87,12 @@
 | `/im sense <1..11>` | 超感覚段階を指定値へ解放 |
 | `/im trauma_heal` | 規定外式のトラウマを治療し別式へ置換 |
 | `/im halo <CONCEPT>` | 司法光輪の源泉概念を設定・切替 |
-| `/im incarnation <DOMINION_OF_ORIGIN\|EARTHBOUND_SPIRIT\|VANISHING>` | 化身術を直接発動 |
+| `/im incarnation <DOMINION_OF_ORIGIN\|EARTHBOUND_SPIRIT\|VANISHING\|ANGEL_PUNISHMENT>` | 化身術を直接発動 |
 | `/im underworld [target]` | 現在チャンクへ魔界オーバーレイを展開 |
 | `/im timeprison <1..12>` | 全12コード（1〜12時）から時獄コードを設定し 0.666秒時獄を発動 |
 | `/im schema <0..5> <NODE>` | スキーマスロットへノードを配置 |
 | `/im exam` | 公認試験を開始 |
+| `/im license [target]` | 大魔法使い公認ライセンスを未所持時のみ再発行 |
 | `/im fairy <CONCEPT>` | 第4天の妖精概念を設定 |
 | `/im dim <dreamo\|under_coder\|the_abyss\|heaven\|hell\|overworld>` | 各ディメンションへ転移 |
-| `/im summon <characterId>` | 原作キャラクター（15名）を召喚 |
+| `/im summon <characterId>` | 原作キャラクター（**20名**）を召喚 |

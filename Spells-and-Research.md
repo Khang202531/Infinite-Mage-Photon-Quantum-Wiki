@@ -1,4 +1,4 @@
-# 全33種 魔法一覧・体感解放・研究机レシピ
+# 全35種 魔法一覧・体感解放・研究机レシピ
 
 [← Home に戻る](Home.md)
 
@@ -29,9 +29,9 @@
 
 ---
 
-## 3. 全33種 魔法データベース
+## 3. 全35種 魔法データベース
 
-### A. 現代魔法・特殊系統（16種）
+### A. 現代魔法・特殊系統（18種）
 
 | ID | 名称 | 属性 | 消費(Mg) | 詠唱(tick) | 研究触媒 | 前提魔法(必要熟練) | 必要Lv | 特徴・備考 |
 | :--- | :--- | :--- | :---: | :---: | :--- | :--- | :---: | :--- |
@@ -44,6 +44,8 @@
 | `detonation` | 爆破 | DETONATION | 110 | 14 | 火薬 | `fireball` (20) | 5 | **副次効果OFFで地形保護** |
 | `dark_erosion` | 暗黒魔法・侵食 | DARK | 80 | 12 | 石炭 | `air_cutter` (15) | 4 | 物理系列。衰弱ダメージ |
 | `dark_assimilation` | 暗黒魔法・精神同化 | MENTAL | 95 | 16 | **ソウルサンド** | `dark_erosion` (25) | 6 | 精神系列。行動阻害・触手好相性 |
+| `abyss_nova` | アビス・ノヴァ | ABYSS | 115 | 14 | エコーシャード | `dark_erosion` (30) | 7 | アビス系統。記憶虚無の周囲爆発 |
+| `abyss_memory` | アビス・メモリー | ABYSS | 90 | 12 | アメジストクラスター | `dark_erosion` (25) | 6 | アビス系統。暗闇・混乱による記憶撹乱 |
 | `mental_intrusion` | 精神干渉 | MENTAL | 75 | 14 | 発酵したクモの目 | `dark_erosion` (20) | 5 | 精神デバフ・弱体化 |
 | `sonic_wave` | 音響波 | SOUND | 55 | 8 | アメジストの欠片 | `air_cutter` (10) | 3 | 周囲への音波衝撃＋吹飛ばし |
 | `kotodama_bind` | 言霊拘束 | MENTAL | 85 | 14 | 紙 | `sonic_wave` (20) | 5 | 言霊による強制拘束 |
@@ -76,7 +78,7 @@
 | `ancient_peri` | 古代魔法：ペリ | SOUND | 18 | 6 | 音符ブロック | なし | 3 | `OPEN_AIR`（空が見える場所） |
 | `ancient_oprika` | 古代魔法：オプリカ | EARTH | 22 | 8 | オークの苗木 | なし | 3 | `FOREST`（周囲に葉ブロック） |
 | `ancient_shaving` | 古代魔法：シェイビング | ICE | 24 | 8 | **プリズマリンクリスタル** | `ancient_oprika` (15) | 4 | `WATER`（水辺・水中・雨） |
-| `ancient_olhiri` | 古代魔法：オルヒリ | LIGHT | 26 | 10 | きらめくスイカの薄切り | なし | 4 | `DAYLIGHT`（日中かつ空下） |
+| `ancient_olhiri` | 古代魔法：オルヒリ（水治癒） | WATER | 26 | 10 | きらめくスイカの薄切り | なし | 4 | `WATER`（水辺・水中・雨）で治癒＋浄化 |
 | `ancient_eios` | 古代魔法：エイオス | WIND | 24 | 8 | ファントムの皮膜 | なし | 4 | `HIGH_ALTITUDE`（**Y > 95**） |
-| `ancient_elizer` | 古代魔法：エライザー | PHOTON | 35 | 10 | ヒマワリ | `ancient_eios` (20) | 6 | `SHINING_SPOT`（明るさ≧14） |
+| `ancient_elizer` | 古代魔法：エライザー（光移動） | PHOTON | 35 | 10 | ヒマワリ | `ancient_eios` (20) | 6 | `SHINING_SPOT`（明るさ≧14・光点間最大48m転移） |
 | `ancient_galdin` | 古代魔法：ガルディン | LIGHTNING | 45 | 12 | 避雷針 | `ancient_eios` (25) | 7 | `THUNDERSTORM`（雷雨中） |
