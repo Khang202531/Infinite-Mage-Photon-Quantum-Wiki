@@ -1,119 +1,109 @@
-# スキーマ・等級制度・5ディメンション・アイテム一覧
+🌐 **English** | [한국어 (Korean)](ko/Schema-Guild-and-Dimensions.md) | [日本語 (Japanese)](ja/Schema-Guild-and-Dimensions.md)
 
-[← Home に戻る](Home.md)
+# Schema, Guild Ranking, 5 Dimensions & Items
+
+[← Back to Home](Home.md)
 
 ---
 
-## 1. スキーマ（Schema：戦士向け6段階体内図式）
+## 1. Schema (6-Stage Martial Body Diagram)
 
-* **スピリットゾーンとの排他原則**: スキーマ（`schemaActive`）とスピリットゾーン（`zoneActive`）は**同時展開不可**です。一方を開くと他方は自動的に閉じられます。
-* **ベース100%減衰＆体得繰り上げ**: 第1層（スロット0）を **100%** とし、上層ほど `0.5^層`（50%→25%→12.5%…）へ減衰します。各ノードを50回運用すると **体得（Mastered）** し、`+1層` 分繰り上げられます。
-* **折り畳み（Folding）**: 等級・超感覚に応じて最大 **7回（`128×`）** まで層圧縮が可能です。
-* 魔導書「スキーマ・ギルド」タブで第1〜第6スロットに配置。**剣士等級（`swordsmanRank`）のみ**を参照し、`10→1, 8→2, 6→3, 4→4, 2→5, 1→6` の順で**最大6枠すべて解放**されます（純魔法士は1枠のみ）。
-* 重複ノードは禁止。スロット変更および自動最適配置は**研究机または試練祭壇の付近**（`StationRegistry` 高速キャッシュ）でのみ可能です。
-* **外部重力（`EXTERNAL_GRAVITY`）**: スロット装備必須＋継続満腹コスト。壁登り・天井貼り付きに対応。
-* **インバージョン（`INVERSION`）**: 最上位層を一時的にベース（100%）へ反転（20秒CD＋高負荷反動）。
-* **クリア（`CLEAR`）**: `N` キーで精神デバフ浄化・魔法陣概念消去・魔界領域解除・**魔界軍団長＆深淵の番人を60 tickスタン**。
-* 追加ノード: `MITOCHONDRIA`（爆発加速）、`EQUALIZING`（気配遮断・共感覚スキャン回避）。
+* **Mutual Exclusion with Spirit Zone**: `schemaActive` and `zoneActive` **cannot be active simultaneously**. Enabling one automatically closes the other.
+* **Base 100% Decay & Mastery Promotion**: Layer 1 (slot 0) runs at **100%**, decaying by `0.5^layer` (`50% → 25% → 12.5%…`). Using a node 50 times marks it **Mastered**, promoting it by `+1` layer.
+* **Folding**: Compress layers up to **7 folds (`128×`)** depending on grade and Extra Senses.
+* Slots 1–6 unlock strictly by **Swordsman Grade** (`10→1, 8→2, 6→3, 4→4, 2→5, 1→6`; pure mages get 1 slot).
+* No duplicate nodes. Slot edits and auto-equip require standing near a **Research Desk or Trial Altar** (`StationRegistry`).
+* **`EXTERNAL_GRAVITY`**: Requires equipped slot + continuous hunger drain; grants wall-climbing and ceiling walking.
+* **`INVERSION`**: Temporarily promotes the top layer to 100% Base (20s CD + heavy recoil).
+* **`CLEAR`**: Trigger via `N` to cleanse mental debuffs, erase Magic Circles, dismiss Underworld Overlays, and **stun Underworld Commander / Abyss Sentinel for 60 ticks**.
+* Additional nodes: `MITOCHONDRIA` (explosive burst) and `EQUALIZING` (concealment / bypass synesthetic scans).
 
-| ノード ID | 名称 | 効果 |
+| Node ID | Name | Effect |
 | :--- | :--- | :--- |
-| `STRENGTH` | 筋力強化 | 近接攻撃力をスロット重みに応じて強化 |
-| `REGENERATION` | 再生 | 定期的な体力自動回復 |
-| `COMPOUND_EYE` | **複眼** | 飛来する投射物を確率で自動回避 |
-| `EXTERNAL_GRAVITY` | **外部重力** | 重力軽減・落下ダメ無効・壁登り／天井歩行 |
-| `INVERSION` | **インバージョン** | 上下反転・高負荷強化 |
-| `CLEAR` | **クリア** | 精神魔法・魔界・魔法陣の概念消去 |
-| `PRESSING` | **プレッシング** | 周囲の魔法使いの詠唱を遅延＋数列リセット |
-| `EYE` | **アイ（間脳打撃）** | 麻痺（鈍足・盲目）＋詠唱強制中断 |
+| `STRENGTH` | Strength | Scales melee damage by layer weight |
+| `REGENERATION` | Regeneration | Periodic health restoration |
+| `COMPOUND_EYE` | Compound Eye | Chance to evade incoming projectiles |
+| `EXTERNAL_GRAVITY` | External Gravity | Reduced gravity, fall-damage immunity, wall/ceiling walking |
+| `INVERSION` | Inversion | Temporarily flips top layer to Base (high recoil) |
+| `CLEAR` | Clear | Erases mental magic, Underworld overlays, and Magic Circles |
+| `PRESSING` | Pressing | Delays nearby mages' casts and resets Sequence |
+| `EYE` | Eye | Paralysis (slow/blindness) + interrupts casting |
 
 ---
 
-## 2. 等級制度（ゴルフスコア方式：10級 → 1級）
+## 2. Guild Ranking (Golf-Score: Grade 10 → Grade 1)
 
-数値が小さいほど高位です。魔法士等級（最大マジクル＆ゾーン直径上限成長）と剣士等級（スキーマ枠開放）は分離管理されます。
+Lower number = higher rank. Mage Grade (max Magicle & Zone diameter cap) and Swordsman Grade (Schema slot count) track separately.
 
-| 級位 | 必要ギルドポイント | 称号・特典 |
+| Grade | Guild Points | Title & Perks |
 | :---: | :---: | :--- |
-| **10級 〜 4級** | 0 〜 900 | 一般魔法士／剣士 |
-| **3級（公認試験）** | 1,300 | **大魔法使い（Archmage）**：公認ライセンス（研究机 **25%割引**・右クリック権限オーラ）、律法改変権限 |
-| **2級** | 1,800 | 大魔法使い |
-| **1級** | 2,500 | 最高位大魔法使い（第11超感覚解放条件） |
+| **10 – 4** | 0 – 900 | Regular Mage / Swordsman |
+| **3 (Exam)** | 1,300 | **Archmage**: License (**25% Research Desk discount** + authority aura), Law rewriting |
+| **2** | 1,800 | Archmage |
+| **1** | 2,500 | Grand Archmage (required for Extra Sense Stage 11) |
 
-* **3段階・公認試験**: 魔導書 Tab 2（またはアルペアス）から開始。**試練祭壇 8m 以内**・**次級必要ポイントの 60% 以上**・**60秒CD** が必要です。ゾンビ／スケルトンを廃止し、**`EnemyMageEntity` 試験官ウェーブ**（制御・生存・実戦模擬決闘）で昇級します。
+* **3-Stage Certification Exam**: Start from Grimoire Tab 2 (or Alpheas). Requires **within 8m of Trial Altar**, **≥60% of next rank's points**, and **60s CD**. Uses **`EnemyMageEntity` examiner waves** (control, survival, duel).
 
 ---
 
-## 3. 5つのカスタムディメンション（固有地形・Feature・帰還座標記憶）
+## 3. Five Custom Dimensions (Terrain, Features & Return Memory)
 
-オーバーワールドから異次元へ転移する際、**プレイヤーごとに元のオーバーワールド座標が自動記憶**されます（`infinitemage_return_pos`、死亡やエンド帰還後も保持）。各ディメンションで **泣く黒曜石（下段グロウストーン）の上でスニーク（Shift）** すると元の場所へ安全に帰還できます。
+Traveling out of the Overworld automatically saves **per-player return coordinates** (`infinitemage_return_pos`, preserved across death and End return). Inside any custom dimension, **sneak (`Shift`) on Crying Obsidian placed over Glowstone** to return safely.
 
-全5次元に専用の **`noise_settings` 地形生成**・**固有バイオーム Feature**・標準構造物 **`dimension_shrine`** が実装されています。
-
-| ディメンション ID | 名称 | 固有Feature / 地形 | 聖域・試練アリーナ・ボス・固有報酬 |
+| Dimension ID | Name | Feature / Terrain | Sanctuary, Boss & Key Rewards |
 | :--- | :--- | :--- | :--- |
-| `infinitemage:dreamo` | **ドリモ** | `dreamo_crystal`（カルサイト・アメジスト・桜の浮島） | アドリアス・ミロ、**「アルマン（`dreamo_object`）」**、流浪の魔導士 |
-| `infinitemage:under_coder` | **アンダーコーダー** | `under_coder_monolith`（エンドストーン・黒曜石データ柱） | ヴィクター・アルケイン、`SEAL` 魔法陣、`PHOTON_AMPLIFY`、大魔法使い級護衛2体 |
-| `infinitemage:the_abyss` | **深淵（The Abyss）** | `abyss_sculk_spire`（深層岩・スカルク尖塔） | `MELKIDU_NULLIFY`、固有ボス **「深淵の番人（`abyss_sentinel`）」** → 固有遺物 **「アビス・コア（`abyss_core`）」** |
-| `infinitemage:heaven` | **天国（Heaven）** | `heaven_celestial_arch`（クォーツ・金・自然の精スポット付アーチ） | イカエル・イカサ、Y≧95妖精祝福、固有ボス **「司法光輪の大天使（`archangel`）」** |
-| `infinitemage:hell` | **地獄・魔界（Hell）** | `hell_crimson_obelisk`（ブラックストーン・赤ネザーレンガ方尖碑・溶岩海・黒曜石屋根橋） | `LAW_INVERT`、固有ボス **「魔界軍団長（`underworld_commander`）」** ＋ 亡者 |
+| `infinitemage:dreamo` | **Dreamo** | `dreamo_crystal` (calcite, amethyst, cherry islands) | Adrias Miro, **Armand (`dreamo_object`)**, Rogue Mages |
+| `infinitemage:under_coder` | **Under Coder** | `under_coder_monolith` (end stone & obsidian pillars) | Victor Arcane, `SEAL` circle, `PHOTON_AMPLIFY`, Archmage guards |
+| `infinitemage:the_abyss` | **The Abyss** | `abyss_sculk_spire` (deepslate & sculk spires) | `MELKIDU_NULLIFY`, **Abyss Sentinel (`abyss_sentinel`)** → **Abyss Core (`abyss_core`)** |
+| `infinitemage:heaven` | **Heaven** | `heaven_celestial_arch` (quartz/gold arch + Spirit Spots) | Ikael & Ikasa, 4th Heaven Fairy, **Archangel (`archangel`)** |
+| `infinitemage:hell` | **Hell** | `hell_crimson_obelisk` (blackstone/red nether obelisks, lava seas) | `LAW_INVERT`, **Underworld Commander (`underworld_commander`)** + Revenants |
 
 ---
 
-## 4. 標準ワールド生成・アイテム・ボス・専用3Dモデル
+## 4. Worldgen, Items, Bosses & 3D Models
 
-* **標準 `Structure` ワールド生成**（Tick ポップイン廃止・シード再現性あり・拠点破壊なし）:
-  * オーバーワールド：`academy_outpost`、`spirit_sanctuary`、`rogue_tower`（`arcane_landmarks`）
-  * 5カスタム次元：`dimension_shrine`（`dimension_shrines`）
-* **主要アイテム**:
-  * `grimoire`（全知の魔導書）、`magic_circle_inscriber`（魔法陣刻印機：Shift+右クリック概念切替／味方陣右クリック強化）、`underworld_catalyst`（魔界領域触媒）
-  * `dreamo_object`（ドリモのオブジェ：個別効果発動。例・アルマン＝マジクル+45%・衝撃吸収II・80tフォース窓・60秒CD）
-  * `abyss_core`（**アビス・コア**：深淵の番人ドロップ。マジクル60%回復・ダム負荷-15・5秒フォース窓・耐性II・暗黒系浄化・90秒CD）
-  * `archmage_license`（公認ライセンス：右クリック権限オーラ＋研究机25%割引）
-  * 5段階エリクサー（`red`/`green`/`yellow`/`white`/`black`）
-  * 5種コンパス（成否判定後消費・共通CD）:
-    * `dreamo_compass`: 金インゴット3 ＋ エンダーアイ1 ＋ アメジストの欠片1
-    * `under_coder_compass`: ドリモコンパス ＋ エンダーアイ1 ＋ 泣く黒曜石1 ＋ アメジストブロック1 ＋ ダイヤモンド1
-    * `abyss_compass`: アンダーコーダーコンパス ＋ エンダーアイ1 ＋ エコーの欠片2 ＋ 泣く黒曜石1
-    * `heaven_compass`: ドリモコンパス ＋ グロウストーン1 ＋ クォーツブロック2 ＋ ダイヤモンド1
-    * `hell_compass`: ドリモコンパス ＋ ブレイズロッド1 ＋ 泣く黒曜石2 ＋ ダイヤモンド1
-* **試練祭壇（`trial_altar`）レシピ**: 金インゴット2 ＋ エンダーアイ1 ＋ アメジストブロック1 ＋ 黒曜石5
-* **試練祭壇（`trial_altar`）再戦触媒**:
-  * **天国（大天使）**: 金ブロック4個 / ネザースター1個 / 白エリクサー3個
-  * **地獄（魔界軍団長）**: ウィザースケルトンの頭蓋骨2個 / 魔界領域触媒2個
-  * **深淵（深淵の番人）**: エコーの欠片2個 / 泣く黒曜石4個
-  * **その他（守護魔導士）**: アメジストの欠片 / エンダーパール
-* **独自敵・ボス（全エンティティに専用テクスチャ付き3Dモデル完備）**:
-  * `photon_projectile`, `shining_chain`, `incarnation_avatar`, `elemental_spirit` にも専用の `64×64` テクスチャ付き3Dモデルを実装（`vfxIntensity = 0.0` でも視認可能）。
-  * `rogue_mage`（流浪の魔導士）: 詠唱中にアンチマジック可能。
-  * `archangel`（司法光輪の大天使）: **HP 460**・**12本の槍**・**38m光柱**・マルチ報酬分配。
-  * `underworld_commander`（魔界軍団長）: **HP 440**・Phase 2 NBT永続化・クリア系で魔界解除＆スタン（帰属付与）。
-  * `abyss_sentinel`（深淵の番人）: **HP 500**・メルキドゥ無効化パルス（防御立方体で半減）・重力リフト・Phase 2・クリア系でスタン（帰属付与）。
-* **進捗（Advancements）**: **全15種**（`under_coder_traveler`, `abyss_traveler`, `abyss_slayer` を追加）。
+* **Standard Seed-Deterministic `Structure` Worldgen**:
+  * Overworld: `academy_outpost`, `spirit_sanctuary`, `rogue_tower`
+  * All 5 custom dimensions: `dimension_shrine`
+* **Key Items & Compasses**:
+  * `grimoire`, `magic_circle_inscriber` (`Shift+Right-Click` cycles concept; right-click allied circle amplifies), `underworld_catalyst`, `dreamo_object`, `abyss_core` (60% Magicle, Dam `-15`, 5s Force window, Resistance II, 90s CD), `archmage_license`
+  * 5 Elixirs (`red`/`green`/`yellow`/`white`/`black`)
+  * 5 Compasses (consumed only on successful teleport): `dreamo_compass`, `under_coder_compass`, `abyss_compass`, `heaven_compass`, `hell_compass`
+* **Trial Altar (`trial_altar`) Rematch Catalysts**:
+  * **Heaven (Archangel)**: 4 Gold Blocks / 1 Nether Star / 3 White Elixirs
+  * **Hell (Underworld Commander)**: 2 Wither Skeleton Skulls / 2 Underworld Catalysts
+  * **The Abyss (Abyss Sentinel)**: 2 Echo Shards / 4 Crying Obsidian
+  * **Other (Guardian Mage)**: Amethyst Shard / Ender Pearl
+* **Bosses & Custom 3D Models** (all visible even at `vfxIntensity = 0.0`):
+  * `rogue_mage`: interruptible with Anti-Magic.
+  * `archangel`: **HP 460** · 12 spears · 38m light pillar · shared multiplayer rewards.
+  * `underworld_commander`: **HP 440** · persistent Phase 2 · Clear dismisses Underworld & stuns.
+  * `abyss_sentinel`: **HP 500** · Melkidu nullify pulse (halved by Defense Cube) · gravity lift · Phase 2 · Clear stuns.
+* **Advancements**: **15** total.
 
 ---
 
-## 5. 5大象徴装備＆原作キャラクター（全20名＋第4天の妖精）
+## 5. Five Iconic Objects & 20 Named Characters (+ 4th Heaven Fairy)
 
-* **5大象徴装備（オブジェ）**: **魔剣アルマン（`armand_sword`）**（5怪獣吸収＆ヴァルハラ格納）、**キューブリックの指輪（`cubric_ring`）**（27スロット空間収納）、**法殺の短刀（`beopsal_dagger`）**、**イゴールのネックレス（`igor_necklace`）**、**ネメシスの指輪（`nemesis_ring`）**。
-* **追加原作キャラクター**: **ミケア・ガオルド**（`mikaea_gaold` / マグマクリーム）、**エアハイン・ダンテ**（`dante_airhein` / プリズマリンクリスタル）、**アリン**（`arin` / アメジストクラスター）、**マルシャ・クレイ**（`marsha_clay` / レッドストーンブロック）、**マクレイン・ゴフィン**（`mcclain_goffin` / ネザースター）。
+* **5 Iconic Objects**: **Armand (`armand_sword`)** (5 absorbable monsters & stored Valhalla Action), **Cubric Ring (`cubric_ring`)** (hardened 27-slot storage blocking self/nested containers), **Beopsal Dagger (`beopsal_dagger`)**, **Igor's Necklace (`igor_necklace`)**, and **Nemesis Ring (`nemesis_ring`)**.
+* **Additional 5 Characters**: **Mikaea Gaold** (`mikaea_gaold` / Magma Cream), **Dante Airhein** (`dante_airhein` / Prismarine Crystals), **Arin** (`arin` / Amethyst Cluster), **Marsha Clay** (`marsha_clay` / Redstone Block), **McClain Goffin** (`mcclain_goffin` / Nether Star).
 
-スポーンエッグ、`/im summon <id>`、各ディメンション聖域、または**試練祭壇へスニーク＋象徴アイテム**（キャラクターに応じた等級／超感覚ゲートあり）で招聘できます。絆はプレイヤー UUID 別に管理され、CD は NBT 永続化されます。
+Summon via spawn eggs, `/im summon <id>`, dimension sanctuaries, or **Sneak + catalyst on Trial Altar** (grade/sense gated). Bonds track per player UUID.
 
-| キャラクター | 招聘触媒 | 主な特徴・報酬 |
+| Character | Catalyst | Key Traits / Rewards |
 | :--- | :--- | :--- |
-| **アリアン・シローネ** | グロウストーンダスト | 光子弾・鎖・短距離転移／`photon_output`→`photon_cannon` |
-| **カルミス・エイミー** | ブレイズパウダー | 炎スナイプ・光爆発／`fireball`→`light_explosion` |
-| **オジェント・リアン** | 鉄の剣 | 大剣＆外部重力／ギルドpt **+25（上限200）** |
-| **メルコダイン・イルキ** | 火薬 | 非破壊デトネーション＆詠唱妨害／`detonation`→`anti_magic` |
-| **ウェスト・ネイド** | 銅インゴット | 連鎖プラズマアーク／`lightning_bolt`→`plasma_arc` |
-| **テス・エルザイン** | 金のニンジン | 俊敏剣撃＆投射物回避／ギルドpt **+25（上限200）** |
-| **アルディノ・フェルミ** | エメラルド | 金貨輪衝撃波／**白エリクサー取引は エメラルド8＋ダイヤ1** |
-| **ミルヒ・アルペアス** | 金インゴット | マジクル回復／Shift+右クリックで公認試験 |
-| **ロミ・エテラ** | 板ガラス | 防御＆回復バリア／`anti_magic`→`clear_magic` |
-| **シエナ・オリファー** | 氷塊 | アイストルネード／伝授 **`ice_lance`**（上位） |
-| **ヴィクター・アルケイン** | エンダーアイ | アンダーコーダー聖域／魔法陣破壊・迷惑刻印なし |
-| **カニス** | 石炭 | 暗闇＋ウィザー影触手／`dark_erosion`→`dark_assimilation` |
-| **アドリアス・ミロ** | 時計 | ドリモ聖域／`slow`→`scale_stop` |
-| **大天使イカエル** | エンドロッド | 天国聖域／三重黄金光子＆司法光輪 |
-| **天使イカサ** | 羽根 | 天国聖域／光翼＆ヴァルハラ |
+| **Shirone Arian** | Glowstone Dust | Photon bolts, chains, short teleport / `photon_output` → `photon_cannon` |
+| **Amy Karmis** | Blaze Powder | Fire snipe & Light Explosion / `fireball` → `light_explosion` |
+| **Rian Ogent** | Iron Sword | Greatsword & External Gravity / Guild pts **+25 (cap 200)** |
+| **Iruki Mercodain** | Gunpowder | Non-destructive Detonation & interrupt / `detonation` → `anti_magic` |
+| **Nade West** | Copper Ingot | Chaining Plasma Arc / `lightning_bolt` → `plasma_arc` |
+| **Tess Elzaine** | Golden Carrot | Agile strikes & evasion / Guild pts **+25 (cap 200)** |
+| **Fermi Ardino** | Emerald | Gold coin shockwave / White Elixir trade (8 Emerald + 1 Diamond) |
+| **Alpheas Mirhy** | Gold Ingot | Magicle restore / `Shift+Right-Click` for Certification Exam |
+| **Ethella Romie** | Glass Pane | Barrier & heal / `anti_magic` → `clear_magic` |
+| **Sienna Olypher** | Packed Ice | Ice Tornado / teaches **`ice_lance`** |
+| **Victor Arcane** | Ender Eye | Under Coder sanctuary / breaks hostile circles |
+| **Kanis** | Coal | Darkness + shadow tentacles / `dark_erosion` → `dark_assimilation` |
+| **Adrias Miro** | Clock | Dreamo sanctuary / `slow` → `scale_stop` |
+| **Archangel Ikael** | End Rod | Heaven sanctuary / triple golden photon & Judicial Halo |
+| **Angel Ikasa** | Feather | Heaven sanctuary / light wings & Valhalla |

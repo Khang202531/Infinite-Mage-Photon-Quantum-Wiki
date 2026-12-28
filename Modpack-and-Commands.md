@@ -1,98 +1,98 @@
-# MODパック導入ガイド・設定・コマンド
+🌐 **English** | [한국어 (Korean)](ko/Modpack-and-Commands.md) | [日本語 (Japanese)](ja/Modpack-and-Commands.md)
 
-[← Home に戻る](Home.md)
+# Modpack Compatibility, Config & Commands
 
----
-
-## 1. MODパック互換性への配慮
-
-* **鉱石辞書（`#c:*` 共通タグ）**: **全15種のレシピ**（1.21.1 単数形 `data/infinitemage/recipe/`）は NeoForge 共通タグを使用しています。
-* **Mixin 構成**: サーバー／共通側4ファイル（`LivingEntityTimeMixin`, `ProjectileTimeMixin`, `ServerLevelTimeMixin`, `ServerGamePacketListenerImplAccessor`）＋クライアント専用3ファイル（`ClientLevelTimeMixin`, `PlayerModelCastMixin`, `TimePrisonAudioMixin`）の**計7ファイル**。非プレイヤーの時間倍率・他プレイヤーの公開状態・高頻度戦闘状態・VFXは専用ペイロード（`SyncEntityTimePayload`, `SyncPublicMageVisualPayload`, `SyncFastMageStatePayload`, `SyncVisualEffectPayload`）で差分・`VarInt`圧縮同期（プロトコル v4）され、`VfxBroadcastAggregator` が帯域を抑制します。
-* **Fabulous! / Iris シェーダー互換 & 性能**: `VfxRenderTypes` は `TRANSLUCENT_TARGET` を指定し、6種のGLSLコアシェーダー（`photon_core`, `energy_beam`, `space_distortion`, `shockwave_ring`, `slash_ribbon`, `magic_circle_holo`）は Iris/Oculus 導入時に自動フォールバックします。1024×1024 `vfx_atlas.png`、ロックフリーゼロGC SoAパーティクルエンジン、適応型VFXガバナーで高密度戦闘でも安定したフレームペースを維持します。
+[← Back to Home](Home.md)
 
 ---
 
-## 2. コンフィグ設定リファレンス
+## 1. Modpack Compatibility
 
-### サーバー設定（`world/serverconfig/infinitemage-server.toml`）
+* **Common Tags (`#c:*`)**: All **15 recipes** (`data/infinitemage/recipe/`) use NeoForge common tags.
+* **Mixin Footprint**: **7 Mixins total** — 4 common (`LivingEntityTimeMixin`, `ProjectileTimeMixin`, `ServerLevelTimeMixin`, `ServerGamePacketListenerImplAccessor`) + 3 client-only (`ClientLevelTimeMixin`, `PlayerModelCastMixin`, `TimePrisonAudioMixin`). High-frequency state, public visuals, time scaling, and VFX sync via compact differential payloads (protocol v4) and `VfxBroadcastAggregator`.
+* **Fabulous! / Iris Compatibility & Performance**: `VfxRenderTypes` targets `TRANSLUCENT_TARGET`, and all **6 GLSL core shaders** (`photon_core`, `energy_beam`, `space_distortion`, `shockwave_ring`, `slash_ribbon`, `magic_circle_holo`) automatically fall back under Iris/Oculus. Backed by a 1024×1024 `vfx_atlas.png`, lock-free zero-GC SoA particle pools, and the Adaptive VFX Governor.
 
-| 設定項目 | 初期値 | 範囲 | 説明 |
+---
+
+## 2. Configuration Reference
+
+### Server Config (`world/serverconfig/infinitemage-server.toml`)
+
+| Option | Default | Range | Description |
 | :--- | :---: | :---: | :--- |
-| `enableModernMagic` | `true` | bool | 現代魔法・光子魔法の有効化 |
-| `enableSchema` | `true` | bool | 6段階スキーマ体系の有効化 |
-| `enableAncientMagic` | `true` | bool | 古代魔法・精霊・妖精・エリクサーの有効化 |
-| `enableIrregularFormulas` | `true` | bool | 規定外式の有効化 |
-| `enableImmortalFunction` | `true` | bool | イモータルファンクションの有効化 |
-| `enableLawsAndHalo` | `true` | bool | 律法・司法光輪・化身術の有効化 |
-| `enableUnderworldAndTimePrison` | `true` | bool | 魔界・0.666秒時獄の有効化 |
-| `maxSniperRangeBlocks` | `256` | 32〜500 | スナイパー型ゾーンの最大射程（ブロック） |
-| `magicleRegenPerTick` | `2.0` | 0.1〜100.0 | 1 tick あたりの基本マジクル自然回復量 |
-| `globalSpellDamageMultiplier` | `1.0` | 0.1〜5.0 | 全魔法ダメージ倍率 |
-| `maxSpellPowerMultiplier` | `3.5` | 1.0〜6.0 | 合成魔法威力倍率の上限 |
-| `maxDamageReductionCap` | `0.65` | 0.25〜0.80 | 防御系軽減率の合算上限 |
-| `maxActiveCompanions` | `2` | 1〜6 | 同時同行可能な原作キャラクター上限 |
-| `allowTerrainDestruction` | `true` | bool | 破壊系魔法によるブロック破壊許可 |
-| `autoOpenZoneOnCast` | `true` | bool | 未展開詠唱時の自動ゾーン展開（+3 tick 即興ペナルティ） |
-| `enableNaturalSpiritSpots` | `true` | bool | 精スポット生成の有効化 |
-| `enableOverworldLandmarks` | `true` | bool | 標準 `ArcaneLandmarkStructure`（学院前哨基地・精霊聖域・流浪の塔・次元祠）の生成許可 |
+| `enableModernMagic` | `true` | bool | Enable Modern & Photon Magic |
+| `enableSchema` | `true` | bool | Enable 6-stage Schema system |
+| `enableAncientMagic` | `true` | bool | Enable Norse Ancient Magic, Spirits, Fairies & Elixirs |
+| `enableIrregularFormulas` | `true` | bool | Enable Irregular Formulas |
+| `enableImmortalFunction` | `true` | bool | Enable Immortal Function |
+| `enableLawsAndHalo` | `true` | bool | Enable Laws, Judicial Halo & Incarnation Arts |
+| `enableUnderworldAndTimePrison` | `true` | bool | Enable Underworld & 0.666s Time Prison |
+| `maxSniperRangeBlocks` | `256` | 32–500 | Max range for `SNIPER_LINE` (blocks) |
+| `magicleRegenPerTick` | `2.0` | 0.1–100.0 | Base Magicle regeneration per server tick |
+| `globalSpellDamageMultiplier` | `1.0` | 0.1–5.0 | Global spell damage multiplier |
+| `maxSpellPowerMultiplier` | `3.5` | 1.0–6.0 | Hard cap on combined spell power multiplier |
+| `maxDamageReductionCap` | `0.65` | 0.25–0.80 | Maximum combined damage reduction fraction |
+| `maxActiveCompanions` | `2` | 1–6 | Max active character companions per player |
+| `allowTerrainDestruction` | `true` | bool | Allow destructive spells to break blocks |
+| `autoOpenZoneOnCast` | `true` | bool | Auto-open Zone when casting (+3 tick improvised penalty) |
+| `enableNaturalSpiritSpots` | `true` | bool | Enable natural Spirit Spot spawning |
+| `enableOverworldLandmarks` | `true` | bool | Generate `ArcaneLandmarkStructure` structures |
 
-### クライアント設定（`config/infinitemage-client.toml`）
+### Client Config (`config/infinitemage-client.toml`)
 
-| 設定項目 | 初期値 | 説明 |
+| Option | Default | Description |
 | :--- | :---: | :--- |
-| `enableHud` | `true` | HUD パネルの表示 ON/OFF |
-| `hideIdleHud` | `true` | 非戦闘・変化なしの待機時に HUD を完全非表示 |
-| `compactIdleHud` | `true` | 非戦闘・ゾーンOFF・満タン時の1行スリムピル縮小表示 ON/OFF |
-| `hudOffsetX` / `hudOffsetY` | `8` / `8` | HUD 表示位置の X/Y オフセット |
-| `hudScale` | `1.0` | HUD スケール（0.5〜2.0） |
-| `enableTranslucentZoneFaces` | `true` | **スピリットゾーンの半透明面のみ**を切替（`false` 時も線分フォールバック描画あり、魔法VFX本体は維持） |
-| `enableSniperZoom` | `true` | スナイパー型展開時の FOV ズーム ON/OFF |
-| `vfxIntensity` | `1.0` | 3D魔法VFX密度倍率（**`0.0〜2.0`**。`0.0` で加算3D VFXを完全停止、専用3Dエンティティモデルは可視維持） |
-| `enableCameraShake` | `true` | カメラシェイク ON/OFF |
-| `enableScreenFlash` | `true` | フラッシュ・集中線・点滅リム・FOVパンチの ON/OFF（`false` で完全静止） |
-| `vfxQuality` | `HIGH` | VFXパーティクル・光学密度プリセット（`LOW`/`MEDIUM`/`HIGH`/`ULTRA`） |
-| `enableCustomShaders` | `true` | カスタムGLSLコアシェーダー有効化（Iris/Oculus下では自動無効） |
-| `enableFirstPersonHandVfx` | `true` | 一人称マジカルアクション手姿勢＆掌集束VFX |
-| `enableThirdPersonPoses` | `true` | 三人称・マルチプレイの詠唱ポーズ |
-| `enableEyeGlow` | `true` | 詠唱・超越状態での発光瞳 |
-| `enableTimePrisonAudioDuck` | `true` | 0.666秒時獄中の環境音ダッキング |
-| `enableScreenDistortion` | `true` | 光学グレア・スナイパースコープ・時獄オーバーレイ |
-| `enableAdaptiveVfxBudget` | `true` | 高負荷戦闘時に装飾VFX密度を自動調整しフレームペースを保護 |
-| `adaptiveTargetFps` | `60` | 適応型VFXガバナーの目標FPS（30〜240） |
-| `enableVfxBloomHalo` | `true` | 光子コア周囲のHDR風アウターブルームハロー |
+| `enableHud` | `true` | Toggle status HUD |
+| `hideIdleHud` | `true` | Completely hide HUD when idle and unchanged |
+| `compactIdleHud` | `true` | Shrink HUD to a slim pill while idle |
+| `hudOffsetX` / `hudOffsetY` | `8` / `8` | Horizontal / vertical HUD offset |
+| `hudScale` | `1.0` | HUD scale (`0.5–2.0`) |
+| `enableTranslucentZoneFaces` | `true` | Toggle translucent Zone faces only (keeps wireframe) |
+| `enableSniperZoom` | `true` | Toggle Sniper FOV zoom |
+| `vfxIntensity` | `1.0` | 3D VFX density multiplier (**`0.0–2.0`**) |
+| `enableCameraShake` | `true` | Toggle camera shake |
+| `enableScreenFlash` | `true` | Toggle flashes, speed-lines, rim pulse & FOV punch |
+| `vfxQuality` | `HIGH` | Density preset (`LOW`/`MEDIUM`/`HIGH`/`ULTRA`) |
+| `enableCustomShaders` | `true` | Custom GLSL core shaders (auto-disabled under Iris/Oculus) |
+| `enableFirstPersonHandVfx` | `true` | First-person casting poses & palm VFX |
+| `enableThirdPersonPoses` | `true` | Third-person & multiplayer casting poses |
+| `enableEyeGlow` | `true` | Glowing eyes while casting / transcendent |
+| `enableTimePrisonAudioDuck` | `true` | Ambient audio ducking during Time Prison |
+| `enableScreenDistortion` | `true` | Glare, sniper scope & Time Prison overlays |
+| `enableAdaptiveVfxBudget` | `true` | Adaptive VFX frame-pacing governor |
+| `adaptiveTargetFps` | `60` | Adaptive governor target FPS (`30–240`) |
+| `enableVfxBloomHalo` | `true` | Outer HDR-style bloom halo around photon cores |
 
 ---
 
-## 3. データパック／KubeJS 互換タグ
+## 3. Datapack / KubeJS Compatibility Tags
 
-* `#infinitemage:time_slow_immune`（`entity_type`）: スローによる時間減速を無効化（初期値: `ender_dragon`, `wither`, `warden`, `infinitemage:archangel`, `infinitemage:underworld_commander`, `infinitemage:abyss_sentinel`）
-* `#infinitemage:mental_immune`（`entity_type`）: 精神干渉／暗黒精神／言霊拘束を無効化（初期値: `ender_dragon`, `wither`, `infinitemage:archangel`, `infinitemage:underworld_commander`, `infinitemage:abyss_sentinel`）
-* `#infinitemage:restrictor_immune`（`block`）: 制限機関連の例外ブロックタグ
+* `#infinitemage:time_slow_immune` (`entity_type`): Immune to Slow time dilation (`ender_dragon`, `wither`, `warden`, `infinitemage:archangel`, `infinitemage:underworld_commander`, `infinitemage:abyss_sentinel`)
+* `#infinitemage:mental_immune` (`entity_type`): Immune to mental / kotodama control (`ender_dragon`, `wither`, `infinitemage:archangel`, `infinitemage:underworld_commander`, `infinitemage:abyss_sentinel`)
+* `#infinitemage:restrictor_immune` (`block`): Restrictor-exempt blocks
 
 ---
 
-## 4. 検証・管理用コマンド一覧（`/im`・OPレベル2必須）
+## 4. Admin / Testing Commands (`/im` · OP Level 2)
 
-すべてのサブコマンドは **OP 権限レベル 2** が必要です。対象指定可能なコマンドは末尾に `[target]`（プレイヤー名）を取れます。
-
-| コマンド | 効果 |
+| Command | Effect |
 | :--- | :--- |
-| `/im unlock all [target]` / `/im unlock <spell>` | 全知設計図を解放 |
-| `/im magicle <amount> [target]` | 現在＆最大マジクルを設定（100〜100000） |
-| `/im zone <diameter>` | スピリットゾーン直径を設定（4〜60m） |
-| `/im assimilation <LIGHTNING\|FIRE\|LIGHT\|NONE>` | 魔力同化属性を設定 |
-| `/im law <FIRE\|WATER\|LIGHT\|DARK\|TIME\|TIME_FAST\|TIME_SLOW> <delta>` | チャンクの律法均衡値を書き換え |
-| `/im hiddencode <MELKIDU_NULLIFY\|LAW_INVERT\|PHOTON_AMPLIFY\|NONE>` | チャンクへヒドゥンコードを適用 |
-| `/im immortal` | イモータルファンクションを切替 |
-| `/im sense <1..11>` | 超感覚段階を指定値へ解放 |
-| `/im trauma_heal` | 規定外式のトラウマを治療し別式へ置換 |
-| `/im halo <CONCEPT>` | 司法光輪の源泉概念を設定・切替 |
-| `/im incarnation <DOMINION_OF_ORIGIN\|EARTHBOUND_SPIRIT\|VANISHING\|ANGEL_PUNISHMENT>` | 化身術を直接発動 |
-| `/im underworld [target]` | 現在チャンクへ魔界オーバーレイを展開 |
-| `/im timeprison <1..12>` | 全12コード（1〜12時）から時獄コードを設定し 0.666秒時獄を発動 |
-| `/im schema <0..5> <NODE>` | スキーマスロットへノードを配置 |
-| `/im exam` | 公認試験を開始 |
-| `/im license [target]` | 大魔法使い公認ライセンスを未所持時のみ再発行 |
-| `/im fairy <CONCEPT>` | 第4天の妖精概念を設定 |
-| `/im dim <dreamo\|under_coder\|the_abyss\|heaven\|hell\|overworld>` | 各ディメンションへ転移 |
-| `/im summon <characterId>` | 原作キャラクター（**20名**）を召喚 |
+| `/im unlock all [target]` / `/im unlock <spell>` | Unlock Omniscience blueprints |
+| `/im magicle <amount> [target]` | Set current & max Magicle (`100–100000`) |
+| `/im zone <diameter>` | Set Spirit Zone diameter (`4–60m`) |
+| `/im assimilation <LIGHTNING\|FIRE\|LIGHT\|NONE>` | Set Magic Assimilation element |
+| `/im law <FIRE\|WATER\|LIGHT\|DARK\|TIME\|TIME_FAST\|TIME_SLOW> <delta>` | Rewrite chunk Law balance |
+| `/im hiddencode <MELKIDU_NULLIFY\|LAW_INVERT\|PHOTON_AMPLIFY\|NONE>` | Apply chunk Hidden Code |
+| `/im immortal` | Toggle Immortal Function |
+| `/im sense <1..11>` | Advance Extra Sense stage |
+| `/im trauma_heal` | Heal trauma & replace Irregular Formula |
+| `/im halo <CONCEPT>` | Set / toggle Judicial Halo concept |
+| `/im incarnation <DOMINION_OF_ORIGIN\|EARTHBOUND_SPIRIT\|VANISHING\|ANGEL_PUNISHMENT>` | Execute Incarnation Art |
+| `/im underworld [target]` | Open Underworld overlay on current chunk |
+| `/im timeprison <1..12>` | Set Clockwork Code (`1–12`) & trigger 0.666s Time Prison |
+| `/im schema <0..5> <NODE>` | Place Schema node in slot |
+| `/im exam` | Start Certification Exam |
+| `/im license [target]` | Reissue missing Archmage License |
+| `/im fairy <CONCEPT>` | Set 4th Heaven Fairy concept |
+| `/im dim <dreamo\|under_coder\|the_abyss\|heaven\|hell\|overworld>` | Teleport to dimension |
+| `/im summon <characterId>` | Summon one of **20** named characters |

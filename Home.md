@@ -1,44 +1,47 @@
+🌐 **English** | [한국어 (Korean)](ko/Home.md) | [日本語 (Japanese)](ja/Home.md)
+
 # Infinite Mage: Photon & Quantum Wiki
 
-**『無限の魔法使い（무한의 마법사 / Infinite Mage）』完全準拠 Minecraft 1.21.1 / NeoForge Mod 公式ドキュメント**
+**Official Documentation for Minecraft 1.21.1 / NeoForge Mod Faithful to *Infinite Mage***
 
 * **Mod ID**: `infinitemage`
-* **対応バージョン**: Minecraft `1.21.1` / NeoForge `21.1.268` / Java `21`
-* **核心命題**:
-  > この世界における魔法とは、直接操作できない「化身」の認知障壁を迂回するため、精神力（全能）で外部空間（スピリットゾーン）を切り開き、理論と経験の設計図（全知）を投影することで、量子信号によって光子系の現実を書き換える演算技術である。
+* **Supported Versions**: Minecraft `1.21.1` / NeoForge `21.1.268` / Java `21`
+* **License**: All Rights Reserved *(unofficial fan-made mod; source code is not publicly distributed)*
+* **Core Axiom**:
+  > Magic in this world is the computational art of bypassing the cognitive barrier of an unmanipulable "Avatar": opening an external Spirit Zone through willpower (Omnipotence), projecting blueprints of theory and experience (Omniscience), and rewriting photonic reality via quantum signals.
 
 ---
 
-## 目次（Wiki ページ一覧）
+## Table of Contents
 
-1. **[操作方法・HUD・魔導書GUI (Controls & HUD)](Controls-and-HUD.md)**
-   * MODパック競合回避キーバインド（`Z` / `Shift+Z` ゾーン・形態切替、`G` タップ奥義発動／長押し8方向奥義ホイール、`Shift+V` 時分割並列発動、`K` オーバードライブ、`Ctrl+ホイール` ゾーン径／密度調整）、ラジアルホイール、4タブ魔導書GUI（GUI Scale 4 `320×180` レスポンシブ対応）、2段優先度HUD、光過敏配慮設定
-2. **[魔法理論・スピリットゾーン四方位・妨害技術 (Magic System & Spirit Zone)](Magic-System-and-Spirit-Zone.md)**
-   * 全知と全能、四方位＋派生2種の幾何学特性、ゾーン直径・密度成長、1+1スロット（常時対応**8種**）、異属性融合、フォース（**15種固有連携**）、時分割、並列発動、アタラクシア増幅光輪（×1.65）、数列式（最大**6段**）、魔法陣（2経路解除厳守）、制限機、魔力同化、マルチプレイPvP視覚同期
-3. **[全35種 魔法一覧・体感解放・研究机レシピ (Spells & Research)](Spells-and-Research.md)**
-   * 現代魔法（暗黒アビス系統2種追加）・光子相対論魔法（$E=mc^2$）・天国古代魔法（オルヒリ＝水治癒／エライザー＝光移動）の全データ、体感アンロック条件、専用研究机GUI（公認大魔法使い25%割引・属性適性再調律）
-4. **[古代魔法・自然精霊・妖精・5段階エリクサー (Ancient, Spirits, Fairies & Elixirs)](Ancient-Spirits-Fairies-Elixirs.md)**
-   * ノル族古代魔法の環境条件・集団魔法補正、自然の精スポットと全7種精霊契約、**第4天の妖精エンティティ**、紅〜黒の5段階エリクサー効果・調合
-5. **[超越・上位体系・魔界と0.666秒の時獄・11の超感覚 (Transcend, Higher & Underworld)](Transcend-Higher-Underworld.md)**
-   * イモータルファンクション（ダム／自我溶解／アンロッカー／金剛身）、規定外式（正典**5種**・不可逆カタルシス）、律法、司法光輪（8源泉概念＋ヴァルハラ・天使/アンロッカー/アルマン限定）、化身術（4技）、魔界オーバーレイ、0.666秒時獄（正典全12コード：傲慢〜虚無）、第1〜第11超感覚（**第11感＝宮感 `×1.15`**）
-6. **[スキーマ・等級制度・5ディメンション・アイテム一覧 (Schema, Guild & Dimensions)](Schema-Guild-and-Dimensions.md)**
-   * 戦士向け6段階スキーマ（**スピリットゾーン排他**・ベース100%減衰・体得繰り上げ・折り畳み最大7回=128倍）、魔法士＆剣士等級（10級→1級／魔導士試験官による公認試験）、`DimensionSpecialEffects` 対応5異次元、5大象徴装備（アルマン等）、原作キャラ**20名**＋妖精、**25テストクラス**
-7. **[MODパック導入ガイド・設定・コマンド (Modpack & Commands)](Modpack-and-Commands.md)**
-   * サーバー／クライアントコンフィグ、クレーム保護連携（`TerrainProtectionHelper`）、`PlayerCooldownRegistry` 統一、Mixinと帯域削減ネットワーク同期、データパック互換タグ、`/im` コマンド一覧
+1. **[Controls, HUD & Grimoire GUI](Controls-and-HUD.md)**
+   * Modpack-safe keybinds (`Z` / `Shift+Z` Zone & shape cycling, `G` Ultimate tap / hold 8-sector wheel, `Shift+V` Time-Division parallel burst, `K` Overdrive, `Ctrl+Scroll` Zone diameter/density), radial wheel, responsive 4-tab Grimoire (`320×180` GUI Scale 4), 2-row priority HUD, and photosensitivity accessibility settings
+2. **[Magic System, Spirit Zones & Interference](Magic-System-and-Spirit-Zone.md)**
+   * Omniscience & Omnipotence, 4 cardinal + 2 derived geometric shapes, dynamic diameter/density growth, `1+1` slots (**8** passive-compatible spells), distinct-element Fusion, Force (**15 distinct combos**), Time-Division, Parallel Burst, Ataraxia amplification halo (`×1.65`), Sequence scaling (max **6**), strict 2-path Magic Circle removal, Restrictors, Magic Assimilation, and PvP visual sync
+3. **[35 Spells, Experiential Unlocks & Research Desk](Spells-and-Research.md)**
+   * Full database of Modern Magic (incl. 2 Abyss spells), Photon Relativity ($E=mc^2$), and Norse Ancient Magic (`ancient_olhiri` water healing / `ancient_elizer` light teleport), experiential triggers, and Research Desk GUI (25% Archmage XP discount & affinity retuning)
+4. **[Ancient Magic, Spirits, Fairies & 5-Tier Elixirs](Ancient-Spirits-Fairies-Elixirs.md)**
+   * Norse Ancient Magic environmental constraints & group bonus, Spirit Spots & all 7 elemental spirit contracts, **4th Heaven Fairy** entity, and Red–Black 5-tier Elixirs
+5. **[Transcend, Higher Systems, Underworld & 11 Extra Senses](Transcend-Higher-Underworld.md)**
+   * Immortal Function (Dam / Ego Dissolution / Unlocker / Adamantine Body), **5** Irregular Formulas (irreversible Catharsis), Laws, Judicial Halo (8 Source Concepts + Valhalla; Angel/Unlocker/Armand restricted), **4** Incarnation Arts, Underworld overlay, 0.666s Time Prison (**12 Clockwork Codes: Pride–Nothingness**), and Extra Senses 1–11 (**Stage 11 = Palace Sense `×1.15`**)
+6. **[Schema, Guild Ranking, 5 Dimensions & Items](Schema-Guild-and-Dimensions.md)**
+   * 6-stage martial Schema (**mutually exclusive with Spirit Zone**, Base 100% decay, Mastery promotion, Folding max 7 = `128×`), Mage & Swordsman grades (10 → 1 / examiner trials), 5 custom dimensions, 5 iconic Objects (Armand, Cubric Ring, etc.), **20 named characters** + 4th Heaven Fairy, **34 test classes**
+7. **[Modpack Compatibility, Config & Commands](Modpack-and-Commands.md)**
+   * Server/client configs, claim protection (`TerrainProtectionHelper`), unified `PlayerCooldownRegistry`, Mixins & compressed VFX networking, datapack tags, and `/im` command reference
 
 ---
 
-## サバイバル クイックスタートガイド
+## Survival Quick Start Guide
 
-1. **初ログイン時のガイド**: 初回参加時に**全知の魔導書**が配布され、チャットと魔導書内（**4タブ構成**・タブ4にスクロール可能な進行＆隠し仕様ガイド）で確認できます。
-2. **最初の魔法**: ゲーム開始時から風魔法「エアカッター（`air_cutter`）」が解放されています。
-3. **スピリットゾーン展開・発動・奥義**:
-   * `Z` でスピリットゾーン展開、`X` ホイールまたは専用キーで形態切替、`Ctrl+ホイール` で直径調整、`Ctrl+Shift+ホイール` で密度調整。
-   * `V` は低〜中階直接ダメージ魔法のみタップ低威力即発（`0.55×`）、CC／移動／補助／Tier 5以上は 50% 以上詠唱が必要。黄金窓で離すと**完全「私」消去**。スニーク中も誤爆しません。
-   * 専用キー（`PARALLEL_BURST`）で並列オーバーキャスト（5級以上または第6超感覚以上・CD 8秒）。
-   * **`K`** でオーバードライブ一括 ON/OFF、**`G`** タップで選択中の奥義発動・長押し（0.45秒）で**8方向奥義ホイール**。
-4. **魔導書と研究机を作る**:
-   * **全知の魔導書（Grimoire）** を `O` キーまたは右クリックで開き、4タブ（`魔法・編成` / `スキーマ・ギルド` / `超越・上位` / `操作・ガイド`）からお気に入り `★` ピン留め・個別トグル・おまかせ編成を行えます。
-   * **全知研究机（Research Desk）** で設計図を研究（大魔法使いライセンス所持で経験値コスト **25%割引**）。
-5. **体感による習得**: 日光下で**グロウストーンダスト／望遠鏡**を保持（`photon_output`）、雷・炎・凍結・爆発・魔法・地下（Y<40）を体感して解放します。
-6. **標準ワールド生成＆5つの異次元**: オーバーワールドにシード再現性のある構造物（`academy_outpost`, `spirit_sanctuary`, `rogue_tower`）が生成され、5種のコンパスで精神世界・天国（**司法光輪の大天使**）・地獄（**魔界軍団長**）・深淵（**深淵の番人**＆**アビス・コア**）へ挑めます（オーバーワールドの帰還座標は自動記憶されます）。
+1. **First Login Guide**: On first login you receive the **Grimoire** with onboarding chat guidance and a scrollable progression & hidden-mechanics guide in Tab 4.
+2. **First Spell**: Wind spell **Air Cutter** (`air_cutter`) is unlocked from the very start.
+3. **Spirit Zone, Casting & Ultimates**:
+   * Press `Z` to toggle your Spirit Zone, `X` (wheel) or `Shift+Z` to cycle shapes, `Ctrl+Scroll` for diameter, and `Ctrl+Shift+Scroll` for density.
+   * Tap/hold `V`: low/mid direct-damage spells allow `0.55×` quick-cast, while CC/mobility/support/Tier 5+ require ≥50% charge. Releasing inside the golden window triggers **Perfect Self-Erasure** (`-15%` cost / `+18%` power). Sneaking prevents accidental casts.
+   * Press `Shift+V` (or unbound `PARALLEL_BURST`) for Parallel Overcast (Grade ≤5 or Sense ≥6, 8s CD).
+   * Press **`K`** to toggle Overdrive, tap **`G`** to cast your selected Ultimate, or hold **`G`** (0.45s) for the **8-sector Ultimate Wheel**.
+4. **Craft Grimoire & Research Desk**:
+   * Open the **Grimoire** (`O` or right-click) to manage its 4 tabs (`Magic & Loadout` / `Schema & Guild` / `Transcend & Higher` / `Controls & Guide`), favorite pins, toggles, and auto-loadout.
+   * Use the **Research Desk** to unlock spell blueprints (Archmage License gives a **25% XP discount**).
+5. **Experiential Unlocks**: Hold **Glowstone Dust or a Spyglass** under daylight sky (`photon_output`), or survive lightning, fire, freeze, explosion, magic/wither damage, or deep caves (`Y < 40`).
+6. **Seed-Deterministic Worldgen & 5 Dimensions**: Explore `academy_outpost`, `spirit_sanctuary`, and `rogue_tower` in the Overworld, then craft 5 Dimensional Compasses to challenge Dreamo, Under Coder, Heaven (**Archangel**), Hell (**Underworld Commander**), and The Abyss (**Abyss Sentinel** & **Abyss Core**). Overworld return coordinates are saved per player.

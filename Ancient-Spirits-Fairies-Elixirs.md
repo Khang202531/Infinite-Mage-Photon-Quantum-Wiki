@@ -1,51 +1,53 @@
-# 古代魔法・自然精霊・妖精・5段階エリクサー
+🌐 **English** | [한국어 (Korean)](ko/Ancient-Spirits-Fairies-Elixirs.md) | [日本語 (Japanese)](ja/Ancient-Spirits-Fairies-Elixirs.md)
 
-[← Home に戻る](Home.md)
+# Ancient Magic, Spirits, Fairies & 5-Tier Elixirs
+
+[← Back to Home](Home.md)
 
 ---
 
-## 1. 地の国の現代魔法 vs 天国の古代魔法
+## 1. Modern Magic vs Norse Ancient Magic
 
-| 比較項目 | 地の国の魔法（現代体系） | 天国の魔法（ノル族・古代体系） |
+| Comparison | Ground Modern Magic | Heaven Norse Ancient Magic |
 | :--- | :--- | :--- |
-| **力の源泉** | 個人の全知・全能による完全自前演算 | 自然環境そのもの（「精」など）との調和 |
-| **研究ツリー** | `air_cutter` からの理論体系 | **現代魔法から完全独立**（天国到達／精霊契約で開放） |
-| **コスト＆威力効率** | 消費マジクルは高め | **低コスト・高威力** |
-| **環境制約** | どこでも自由に発動可能 | 周囲のバイオーム・天候・光度等の条件が必須 |
+| **Power Source** | Self-contained Omniscience & Omnipotence | Harmony with natural environments & Spirits |
+| **Research Tree** | Branches from `air_cutter` | **Completely independent** (Heaven / Spirit contract) |
+| **Cost & Efficiency** | Higher Magicle cost | **Low cost, high output** |
+| **Environmental Rules** | Cast anywhere | Requires matching biome, weather, light, or altitude |
 
 ---
 
-## 2. 自然の精スポット（`spirit_spot`）と全7種の精霊契約
+## 2. Spirit Spots (`spirit_spot`) & 7 Elemental Spirit Contracts
 
-* **自然の精（Spot）の覚醒**: 天国聖域や構造物「精霊の聖域」、オーバーワールドの自然発生スポットを右クリックすると、環境に応じた**自然精霊（`ElementalSpiritEntity`・専用3Dテクスチャモデル）**が出現します。
-* **対応する7属性**: `WATER`, `FOREST`, `SHINING_SPOT`, `DAYLIGHT`, `OPEN_AIR`, `HIGH_ALTITUDE`, `THUNDERSTORM`。
-* **精霊との契約**: アメジストの欠片 / グロウストーンダスト / エメラルドで右クリックして契約すると、該当環境条件を常時携帯している扱いとなり、古代魔法ツリーの研究制限も解除されます（同一精霊の重複契約・周囲過密スポーン防止済み）。
+* **Awakening Spots**: Right-click Spirit Spots in Heaven Sanctuaries, `spirit_sanctuary` structures, or natural Overworld spots to summon a textured 3D **Elemental Spirit** (`ElementalSpiritEntity`).
+* **All 7 Types**: `WATER`, `FOREST`, `SHINING_SPOT`, `DAYLIGHT`, `OPEN_AIR`, `HIGH_ALTITUDE`, `THUNDERSTORM`.
+* **Forming a Contract**: Right-click with an Amethyst Shard, Glowstone Dust, or Emerald to carry that environment permanently and unlock the Ancient Magic research tree (duplicate contracts and overcrowded spawns are prevented).
 
 ---
 
-## 3. 第4天の妖精（Fairy）の概念魔法
+## 3. 4th Heaven Fairy (Single-Concept Magic)
 
-* **獲得方法**: 天国聖域に棲む **第4天の妖精エンティティ（`heaven_fairy`）** をスニーク右クリックで概念切替し、**エメラルド2個**または**白エリクサー1個**を捧げて正式契約します（高度95mランダム自動祝福は廃止）。
+* **How to Obtain**: Find a **4th Heaven Fairy** (`heaven_fairy`) in Heaven Sanctuaries. Sneak + right-click to cycle concepts, then offer **2 Emeralds** or **1 White Elixir** to form a contract.
 
-| 概念ID | 概念名 | 古代魔法ダメージ補正 | 射程補正 | 速度補正 |
+| Concept ID | Name | Ancient Damage | Range | Speed |
 | :--- | :--- | :---: | :---: | :---: |
-| `SPIRAL` | 螺旋 | +25% | +15% | — |
-| `TRIANGLE` | 三角 | +20% | +25% | — |
-| `FRICTION` | 摩擦 | +15% | — | +25% |
-| `TRUTH` | 真実 | +30% | +10% | +10% |
-| `AUTHORITY` | 権威 | +35% | — | — |
-| `LAUNCH` | 発射 | +15% | +45% | +15% |
+| `SPIRAL` | Spiral | +25% | +15% | — |
+| `TRIANGLE` | Triangle | +20% | +25% | — |
+| `FRICTION` | Friction | +15% | — | +25% |
+| `TRUTH` | Truth | +30% | +10% | +10% |
+| `AUTHORITY` | Authority | +35% | — | — |
+| `LAUNCH` | Launch | +15% | +45% | +15% |
 
 ---
 
-## 4. 5段階エリクサー（Elixir）
+## 4. 5-Tier Elixirs
 
-希少価値は **紅 ＜ 緑 ＜ 黄 ＜ 白 ＜ 黒** の5段階（飲用アニメーション＋クールダウン付き）。
+Rarity progression: **Red < Green < Yellow < White < Black** (with drinking animation and cooldown).
 
-| 段階 | アイテム | 効果 | 入手・クラフト方法 |
+| Tier | Item | Effect | Recipe / Source |
 | :--- | :--- | :--- | :--- |
-| **1. 紅（Red）** | `elixir_red` | 火炎耐性（30秒）＋ 攻撃力上昇（20秒） | ガラス瓶 ＋ ブレイズパウダー ＋ アメジスト |
-| **2. 緑（Green）** | `elixir_green` | 即時回復 HP10 ＋ 再生 II（15秒） | 紅のエリクサー ＋ きらめくスイカ ＋ エメラルド |
-| **3. 黄（Yellow）** | `elixir_yellow` | マジクル +450 回復 ＋ 移動速度 II（20秒） | 緑のエリクサー ＋ グロウストーンダスト ＋ 金インゴット |
-| **4. 白（White）** | `elixir_white` | **有害デバフのみ浄化** ＋ HP14回復 ＋ マジクル全回復。**研究机または試練祭壇の6m以内で `Shift+使用` した時のみ**、規定外式のトラウマ治療＆置換を実行（誤爆防止）。 | 黄のエリクサー ＋ ガストの涙 ＋ ダイヤモンド |
-| **5. 黒（Black）** | `elixir_black` | **時間を司る賢者の石**：自身使用で **ダム負荷 `-25` 軽減（CD 30秒）**＋体力/マジクル回復。作物への**時間加速は `Shift+右クリック` 限定**（誤爆防止）。 | **クラフト不可**。地獄または魔界オーバーレイ中の「亡者（ウィザースケルトン／ゾンビピグリン等）」から **3%** ドロップ（魔界触媒は **2%**）。 |
+| **1. Red** | `elixir_red` | Fire Resistance (30s) + Strength (20s) | Glass Bottle + Blaze Powder + Amethyst Shard |
+| **2. Green** | `elixir_green` | Instant Heal 10 HP + Regeneration II (15s) | Red Elixir + Glistering Melon + Emerald |
+| **3. Yellow** | `elixir_yellow` | +450 Magicle + Speed II (20s) | Green Elixir + Glowstone Dust + Gold Ingot |
+| **4. White** | `elixir_white` | **Cleanses harmful debuffs only** + 14 HP + full Magicle. **Shift-use within 6m of Research Desk or Trial Altar only** triggers Irregular Formula trauma therapy (prevents accidental loss). | Yellow Elixir + Ghast Tear + Diamond |
+| **5. Black** | `elixir_black` | **Time-governing Philosopher's Stone**: Self-use reduces **Dam Load by `-25` (30s CD)** + heals HP/Magicle. **Crop time acceleration requires `Shift+Right-Click`**. | **Uncraftable**. **3%** drop from Revenants (Wither Skeleton / Zombified Piglin, etc.) in Hell or Underworld Overlay (**2%** for Underworld Catalyst). |

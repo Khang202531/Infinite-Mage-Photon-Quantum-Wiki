@@ -1,62 +1,64 @@
-# 操作方法・HUD・魔導書GUI (Controls & HUD)
+🌐 **English** | [한국어 (Korean)](ko/Controls-and-HUD.md) | [日本語 (Japanese)](ja/Controls-and-HUD.md)
 
-[← Home に戻る](Home.md)
+# Controls, HUD & Grimoire GUI
 
-他 Mod が多く導入される MODパック環境を想定し、全キーバインドに `KeyConflictContext.IN_GAME` を設定しています。
+[← Back to Home](Home.md)
+
+All keybinds use `KeyConflictContext.IN_GAME` to avoid conflicts inside large modpacks.
 
 ---
 
-## 1. キーバインド一覧（初期設定）
+## 1. Default Keybinds
 
-| 操作名 | 初期キー | 挙動・補足 |
+| Action | Default Key | Behavior & Notes |
 | :--- | :--- | :--- |
-| **スピリットゾーン展開／解除** | `Z` | 精神領域を展開／解除。 |
-| **ゾーン形態サイクル** | `Shift+Z`（または任意割当 `CYCLE_SHAPE`） | 四方位＋派生6形態を順番に切替。 |
-| **四方位・魔法ラジアルホイール** | `X`（長押し） | **内輪**: 四方位＋派生6形態 / **外輪**: お気に入り `★` 魔法（最大6種、未登録時は解放順先頭）。開くたびに選択インデックスをリセットし、GUI 開放時のカーソル再ロックを防止。 |
-| **精神集束／「私」の消去（発動）** | `V`（タップ／長押し） | 低〜中階の直接ダメージ魔法のみタップ低威力即発（`0.55×`）。CC／移動／補助／Tier 5以上は 50% 未満でフィズル。黄金窓で離すと完全自己消去。 |
-| **並列オーバーキャスト** | `Shift + V`（または任意割当 `PARALLEL_BURST`） | Grade ≤5 または Sense ≥6 必須。最大2魔法＋有効な光輪 **OR** 化身を発動（規定外式なし、CD **160 tick / 8秒**）。 |
-| **アンチマジック／スキーマクリア** | `N` | 視線範囲内の詠唱中プレイヤー（PvP視覚同期対応）・敵魔導士へ**アンチマジック**。対象不在時はスキーマ「クリア／アイ」→ `clear_magic` を実行。 |
-| **オーバードライブ一括切替** | `K` | 魔術師モードではゾーン＋解放済み超越、スキーマモードでは外部重力＋解放済み超越を一括 ON/OFF（排他仕様を厳守）。 |
-| **奥義発動／奥義ホイール** | `G`（タップ／長押し） | タップで選択中の奥義を発動（CD考慮の `AUTO` 対応）。**9 tick以上長押し**で**8方向奥義ホイール**（時獄・光輪・ヴァルハラ・根源の支配・地縛霊・バニシング・規定外式・インバージョン）。 |
-| **魔導書・システムGUI** | `O` | **4タブ構成**の魔導書＆システムコンソールを開きます（GUI Scale 4 `320×180` 対応）。 |
-| **ゾーン直径調整** | `Ctrl + ホイール` | 展開中のスピリットゾーン直径を拡大／縮小（等級・超感覚・アンロッカーで上限成長）。 |
-| **ゾーン密度調整** | `Ctrl + Shift + ホイール` | ゾーン密度を調整し、威力倍率と消費効率のトレードオフを制御。 |
-| **離脱球の距離操作** | `Shift + ホイール` | `DETACHED_SPHERE` 展開中に投影距離を 4m〜48m の範囲で移動。 |
+| **Toggle Spirit Zone** | `Z` | Open or close your Spirit Zone. |
+| **Cycle Zone Shape** | `Shift+Z` (or optional `CYCLE_SHAPE`) | Cycle through all 6 cardinal + derived Zone shapes. |
+| **Spell & Shape Radial Wheel** | `X` (hold) | **Inner ring**: 6 Zone shapes / **Outer ring**: up to 6 favorited spells (or first unlocked). Selection index resets on open and avoids cursor re-lock in GUIs. |
+| **Self-Erasure / Cast** | `V` (tap / hold) | Low/mid direct-damage spells allow `0.55×` quick-cast. CC / mobility / support / Tier 5+ fizzle below 50%. Release in the golden window for Perfect Self-Erasure. |
+| **Parallel Overcast** | `Shift + V` (or optional `PARALLEL_BURST`) | Requires Grade ≤5 or Sense ≥6. Fires up to 2 spells + active Halo **OR** Incarnation (no Irregular Formula, CD **160 ticks / 8s**). |
+| **Anti-Magic / Schema Clear** | `N` | Casts **Anti-Magic** at a visible casting player (PvP visual sync) or enemy mage. If no target is found, executes Schema Clear/Eye → `clear_magic`. |
+| **Toggle Overdrive** | `K` | Mage mode toggles Zone + unlocked transcend states; Schema mode toggles External Gravity + unlocked transcend states (strictly mutually exclusive). |
+| **Ultimate / Ultimate Wheel** | `G` (tap / hold) | Tap fires selected Ultimate (`AUTO` respects CDs). **Hold ≥9 ticks** opens the **8-sector Ultimate Wheel** (Time Prison, Halo, Valhalla, Dominion of Origin, Earthbound Spirit, Vanishing, Irregular, Inversion). |
+| **Grimoire & System Console** | `O` | Opens the responsive **4-tab Grimoire GUI** (`320×180` GUI Scale 4 ready). |
+| **Adjust Zone Diameter** | `Ctrl + Scroll` | Expand or shrink active Spirit Zone diameter (cap scales with Grade, Senses, Unlocker). |
+| **Adjust Zone Density** | `Ctrl + Shift + Scroll` | Trade off power multiplier vs magicle efficiency. |
+| **Move Detached Sphere** | `Shift + Scroll` | Slide `DETACHED_SPHERE` projection distance between 4m and 48m. |
 
-> **スナイパー型自動ズーム**: `SNIPER_LINE` 展開中は FOV が `0.45×` にズームされます（`enableSniperZoom` で無効化可）。
-
----
-
-## 2. 「私」の消去（Quick-Cast 制限＆ジャスト解放）
-
-1. `V` を長押しすると、照準下の極細ゲージとともに空間歪曲レンズと内向収束する量子シャード（**「私」の消去**・非魔法陣）が収束します。
-2. **50%未満の早離し**:
-   * **低〜中階の直接ダメージ魔法**: 威力 **`0.55×`** のクイックキャストとして発動。
-   * **CC・移動・補助・Tier 5以上の魔法**: 最低 50% 詠唱が必要（未満はフィズル）。
-3. 必要詠唱時間到達〜 **`+12 tick`（0.6秒）以内** で離すと **完全自己消去（Perfect Self-Erasure）** が成立：
-   * 消費マジクル **-15%** / 威力 **+18%** / **数列式（最大6段・10秒無詠唱でリセット）** +1。
-   * 累計15回成功で **第6超感覚「時幅」** が覚醒します。
+> **Sniper Auto-Zoom**: `SNIPER_LINE` zooms FOV to `0.45×` (toggleable via `enableSniperZoom`).
 
 ---
 
-## 3. HUD とアクセシビリティ・光過敏配慮
+## 2. Self-Erasure (Quick-Cast Gate & Perfect Window)
 
-* **補間＆常時表示**: マジクルバーが滑らかに補間され、セカンダリ装備中でもパッシブ枠が常時表示されます。
-* **戦術ステータス表示（2段優先度レイアウト）**: 1段目に緊急タイマー（債務／逆転／スロー／フォース窓／試験）、2段目にモード・状態バッジ（`[SCHEMA]×倍率`／光輪／化身／同化%／奥義）を表示。0.666秒時獄中は画面中央周囲に12刻みの紅金時計盤を表示します。
-* **スクロールC2Sデバウンス**: `Ctrl+ホイール` / `Shift+ホイール` は3 tick単位に集約送信し、レート制限詰まりを防止します。
-* **描画・アクセシビリティ設定（`config/infinitemage-client.toml`）**:
-  * `enableScreenFlash = false`: 点滅リムおよび ±12% FOV パンチを完全停止し、静止リムのみ表示します。
-  * `vfxIntensity`: **`0.0〜2.0`**（`0.0` で加算3D VFXを完全停止しつつ、専用3Dテクスチャ付きエンティティモデルは可視維持）。
-  * `enableTranslucentZoneFaces = false`: ゾーンの半透明面のみ無効化し、線分フォールバック描画に切り替えます。
-  * `enableAdaptiveVfxBudget` / `adaptiveTargetFps` / `enableVfxBloomHalo`: 適応型VFXバジェット制御（60Hz VSync 維持設計）とコアブルームハローの切替。
+1. Holding `V` draws an ultra-thin gauge under the crosshair with space distortion and inward-converging quantum shards (**Self-Erasure** — non-magic-circle VFX).
+2. **Early release below 50%**:
+   * **Low/mid direct-damage spells**: Fire as a **`0.55×`** quick-cast.
+   * **CC, mobility, support & Tier 5+ spells**: Require ≥50% charge (otherwise fizzle).
+3. Releasing between required cast completion and **`+12 ticks` (0.6s)** triggers **Perfect Self-Erasure**:
+   * Magicle cost **`-15%`** / Power **`+18%`** / **Sequence (max 6 stacks, 10s decay)** `+1`.
+   * Reaching 15 total successes awakens **Extra Sense Stage 6: Expanded Time**.
 
 ---
 
-## 4. 魔導書＆システムコンソール（4タブ構成 GUI）
+## 3. HUD & Photosensitivity Accessibility
 
-`O` キーまたは **全知の魔導書** アイテムで開きます。`1280×720` GUI Scale 4（`320×180`）でも切れ・重なりが起きないレスポンシブ設計です。
+* **Smooth Gauge & Persistent Passive Slot**: Interpolated Magicle bar with trailing consumption indicator; passive slot remains visible even when a secondary spell is equipped.
+* **2-Row Priority Tactical Layout**: Row 1 displays urgent timers (Valhalla debt / Inversion / Slow / Force window / Exam); Row 2 displays mode & state badges (`[SCHEMA]×mult` / Halo / Incarnation / Assimilation % / Ultimate). During the 0.666s Time Prison, a 12-hour crimson/gold clockwork ring frames the center screen.
+* **Scroll C2S Debounce**: `Ctrl+Scroll` and `Shift+Scroll` coalesce inputs over 3-tick windows to prevent rate-limit stalls.
+* **Visual & Accessibility Options (`config/infinitemage-client.toml`)**:
+  * `enableScreenFlash = false`: Disables flashing rims and ±12% FOV punches while keeping static indicators.
+  * `vfxIntensity`: **`0.0–2.0`** (`0.0` stops all additive 3D VFX while keeping textured 3D entity models visible).
+  * `enableTranslucentZoneFaces = false`: Disables translucent Zone faces only, keeping wireframe line fallbacks.
+  * `enableAdaptiveVfxBudget` / `adaptiveTargetFps` / `enableVfxBloomHalo`: Toggle the 60Hz VSync-safe adaptive VFX governor and core bloom halo.
 
-1. **Tab 1 — 魔法・編成（`gui.infinitemage.tab.magic_simple`）**: 系統フィルタ、主発動／パッシブ／セカンダリ／融合／**お気に入り `★` ピン留め**、**副次効果 ON/OFF**、**時分割リセット連動**、おまかせ最強編成。
-2. **Tab 2 — スキーマ・ギルド（`gui.infinitemage.tab.schema_guild`）**: 第1〜第6スキーマスロット（剣士等級で開放・机/祭壇付近で変更）、外部重力・インバージョン、魔法士／剣士等級、公認試験開始（試練祭壇8m内）。
-3. **Tab 3 — 超越・上位（`gui.infinitemage.tab.transcend_guide`）**: イモータル・司法光輪（8概念）・化身術（**4技**：根源の支配・地縛霊・消失・天使の処罰）の**個別トグル**＆全超越切替、規定外式・0.666秒時獄コード（**全12コード `1〜12`**）。
-4. **Tab 4 — 操作・進行ガイド（`gui.infinitemage.tab.guide`）**: スクロール対応。キー表に加え、第4天の妖精エンティティ、白エリクサー治療（机/祭壇6m内 Shift使用）、原作キャラ20名招聘触媒、大魔法使い25%割引などの隠し仕様を網羅。
+---
+
+## 4. Grimoire & System Console (4-Tab GUI)
+
+Open with `O` or by right-clicking the **Grimoire** item. Responsive across resolutions down to `1280×720` GUI Scale 4 (`320×180`).
+
+1. **Tab 1 — Magic & Loadout**: School filters, active / passive / secondary / fusion / favorite pin slots, secondary-effect toggles, Time-Division reset pairing, and Auto-Build Loadout.
+2. **Tab 2 — Schema & Guild**: Schema slots 1–6 (unlocked by Swordsman Grade; editable near Desk/Altar), External Gravity & Inversion controls, Mage/Swordsman Grades, and Certification Exam trigger (within 8m of Trial Altar).
+3. **Tab 3 — Transcend & Higher**: Individual & combined toggles for Immortal Function, Judicial Halo (8 concepts), **4 Incarnation Arts** (`DOMINION_OF_ORIGIN`, `EARTHBOUND_SPIRIT`, `VANISHING`, `ANGEL_PUNISHMENT`), Irregular Formula, and **all 12 Time Prison Clockwork Codes (`1–12`)**.
+4. **Tab 4 — Controls & Guide**: Scrollable reference covering keybinds, the 4th Heaven Fairy entity, White Elixir trauma therapy (Shift-use within 6m of Desk/Altar), all 20 named character summoning catalysts, and the 25% Archmage XP discount.

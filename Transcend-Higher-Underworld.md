@@ -1,108 +1,103 @@
-# 超越・上位体系・魔界と0.666秒の時獄・11の超感覚
+🌐 **English** | [한국어 (Korean)](ko/Transcend-Higher-Underworld.md) | [日本語 (Japanese)](ja/Transcend-Higher-Underworld.md)
 
-[← Home に戻る](Home.md)
+# Transcend, Higher Systems, Underworld & 11 Extra Senses
 
----
-
-## 1. イモータルファンクション（Immortal Function）と金剛身
-
-> 「無限の領域の力は海のようなものだが、人間の精神は小川に過ぎない。イモータルファンクションとは、その海を堰き止めるダムなのだ。」
-
-* **解禁条件**: **魔法士 5級以上** または **第6超感覚（時幅）以上**（開放に **120 Mg** 必要、クリエイティブは無条件）。
-* **開放方法**: **`K` キー**（一括切替）または魔導書「超越・上位」タブの個別トグル。
-* **専用3D演出**: **28m** の白金ダム決壊光柱＋破砕リング＋二重衝撃波（負荷上昇で赤白へ変化）。
-* **開放中の恩恵＆コスト**:
-  * **魔法発動時のコスト 0**（維持中は継続的にマジクル消費）
-  * **詠唱時間 `0.60×`**（超高速詠唱）
-* **ダム負荷と自我溶解（リスク）**:
-  * **100% に達すると「自我溶解」が発生**し、**保護／防御立方体／サタン回避／無敵を全貫通する `22` の真ダメージ**＋鈍足III＋強制閉鎖＋**45秒クールダウン**（規定外式データは安全に保持）。
-* **アンロッカー＆金剛身（Adamantine Body）の覚醒**:
-  * 開放中に**実際に戦闘魔法を行使したうえで**高負荷状態で安全に閉鎖すると **「アンロッカー」** が覚醒。
-  * さらに生還することで **「金剛身」** を体得し、恒久防御ボーナスに加えて**スピリットゾーン詠唱時間 `0.85×` 短縮**および**ゾーン維持消費 `0.75×` 軽減**を得ます。
+[← Back to Home](Home.md)
 
 ---
 
-## 2. 規定外式（Irregular Formula）と不可逆カタルシス
+## 1. Immortal Function & Adamantine Body
 
-個人の心理的トラウマに紐づく1点物の異端魔法です（原作準拠の **5種**）。
+> "The power of the infinite realm is like an ocean, while the human mind is only a stream. The Immortal Function is the dam that holds that ocean back."
 
-* **サバイバルでの覚醒**: 規定外式を持たない状態で **HP 4.0 以下** の瀕死ダメージを受けると自動覚醒。
-* **不可逆なトラウマ治療（カタルシス）**: **研究机または試練祭壇の6m以内で白のエリクサーを `Shift+使用`** すると元の式は**不可逆的に消滅**し、別の式へ置換されます（治療後の無料上位互換ボーナス `1.22×` は廃止）。
+* **Requirements**: **Mage Grade ≤5** or **Extra Sense ≥6** (**120 Mg** to open; Creative unrestricted).
+* **Activation**: **`K`** (Overdrive) or individual toggle in Grimoire Tab 3.
+* **3D VFX**: **28m** platinum dam-breach pillar, shatter ring, and dual shockwaves (shifts crimson-white under high load).
+* **Benefits**: **Zero spell cast cost** (continuous upkeep drain) and **`0.60×` cast time**.
+* **Dam Load & Ego Dissolution**: Reaching **100%** triggers **Ego Dissolution** — **`22` true piercing damage** (bypasses armor, Defense Cube, Satan evade & invuln), Slowness III, forced shutdown, and **45s cooldown**.
+* **Unlocker & Adamantine Body**: Casting real combat spells while open and safely closing at high load awakens **Unlocker**. Surviving further grants **Adamantine Body** (permanent defense bonus, **`0.85×`** Spirit Zone cast time, **`0.75×`** Zone upkeep).
 
-| 規定外式 ID | 紐づくトラウマ | 効果 |
+---
+
+## 2. Irregular Formulas (5) & Irreversible Catharsis
+
+Unique heretical formulas bound to psychological trauma (**5 canon formulas**):
+
+* **Survival Awakening**: Taking near-death damage to **≤4.0 HP** without an existing formula awakens one automatically.
+* **Irreversible Catharsis**: **`Shift+Use` a White Elixir within 6m of a Research Desk or Trial Altar** irreversibly destroys the original formula and replaces it with another (no free upgrade multiplier).
+
+| Formula ID | Linked Trauma | Effect |
 | :--- | :--- | :--- |
-| `FERMI_DEPRECIATION` | `AVARICE_BURDEN` | エメラルド／金インゴットを等価交換で消費（スニーク低マジクル時は悪魔の取引） |
-| `MARSHA_EXTORTION` | `ISOLATION_SCAR` | 敵の詠唱を妨害しつつ剥奪／強奪・弱体化・自身回復 |
-| `MONOROS_ARENA` | `CAPTIVITY_ECHO` | モノロス・バトルアリーナを展開し、敵を封じ込めつつ自身を強化 |
-| `DAGGER_OF_IMMORALITY` | `CAPTIVITY_ECHO` | 不道徳の短刀による防具無視の一撃 |
-| `TRUTH_SCALE` | `AVARICE_BURDEN` | 真理の天秤による因果均衡バースト |
+| `FERMI_DEPRECIATION` | `AVARICE_BURDEN` | Equivalent exchange consuming Emeralds / Gold Ingots (sneak low-magicle triggers Devil's Deal) |
+| `MARSHA_EXTORTION` | `ISOLATION_SCAR` | Interrupts enemy cast while stripping/draining & self-healing |
+| `MONOROS_ARENA` | `CAPTIVITY_ECHO` | Opens Monoros Battle Arena, confining foes and buffing caster |
+| `DAGGER_OF_IMMORALITY` | `CAPTIVITY_ECHO` | Armor-ignoring strike |
+| `TRUTH_SCALE` | `AVARICE_BURDEN` | Causal balance burst |
 
 ---
 
-## 3. 律法・司法光輪・化身術
+## 3. Laws, Judicial Halo & Incarnation Arts
 
-### 律法（Laws）と「魔法使い vs 魔道士」
-* チャンク単位で **火・水・光・闇の意志・時間密度（双方向）** の二元論的均衡を保持（`ChunkEvent.Load/Unload` 追跡対応）。
-* アンロッカーまたは **3級以上の大魔法使い** は `/im law <FIRE|WATER|LIGHT|DARK|TIME> <delta>` で均衡を書き換え可能。
-* **ヒドゥンコード**: `MELKIDU_NULLIFY`（地上魔法無効化）、`LAW_INVERT`（律法反転）、`PHOTON_AMPLIFY`（光子増幅）。
+### Laws (Mages vs Warlocks)
+* Tracks chunk-level elemental will (**Fire, Water, Light, Dark, Time density**) via `ChunkEvent.Load/Unload`.
+* Unlockers or Grade ≤3 Archmages can rewrite balances via `/im law <FIRE|WATER|LIGHT|DARK|TIME> <delta>`.
+* **Hidden Codes**: `MELKIDU_NULLIFY`, `LAW_INVERT`, `PHOTON_AMPLIFY`.
 
-### 司法光輪（8大源泉概念）
-**解禁条件**: **アンロッカー覚醒**・**第8超感覚以上**・**大天使討伐済**・**ヴァルハラ格納済みアルマン所持**のいずれか（通常3級人間のみでは不可）。
-消費 **`140 Mg` ＋ 維持 `4 Mg/s`**。魔導書タブ3の個別トグル、`K`、または **`G` キー（奥義ホイール）** から発動します。
+### Judicial Halo (8 Source Concepts)
+**Requirements**: **Unlocker**, **Extra Sense ≥8**, **Archangel defeated**, or **Armand with stored Valhalla Action**. Cost **`140 Mg` + `4 Mg/s` upkeep**.
 
-| 源泉概念 | 効果 |
+| Source Concept | Effect |
 | :--- | :--- |
-| `AMPLIFY`（増幅） | 攻撃力上昇 **II** ＋ **80 tick フォース窓**開放 |
-| `ANNIHILATE`（消滅） / `DESTROY`（破壊） | 周囲 **10m** の敵へ高威力消滅／破壊ダメージ |
-| `CREATE`（創造） | HP **+10** 回復 ＋ 再生 **II** ＋ 満腹度回復 |
-| `EXISTENCE`（存在） | 有害デバフ解除 ＋ 衝撃吸収 **III** ＋ 耐性 **II** |
-| `BIND`（結合） | 周囲の敵を拘束 |
-| `DECOMPOSE`（分解） | 周囲の敵へウィザー・分解効果 |
-| `LIGHT`（光） | 光輝ダメージ＋発光付与 |
-| **ヴァルハラ・アクション** | **38m** 光柱＋**12本**の断罪の槍。発動後の後払い硬直（`valhallaPaybackTicks`）中は全戦闘／移動アクションがロックされ、死亡や時獄12時でも消去不可 |
+| `AMPLIFY` | Strength **II** + **80-tick Force window** |
+| `ANNIHILATE` / `DESTROY` | High-power radial damage within **10m** |
+| `CREATE` | **+10 HP** heal + Regeneration **II** + saturation |
+| `EXISTENCE` | Cleanses harmful debuffs + Absorption **III** + Resistance **II** |
+| `BIND` | Immobilizes nearby foes |
+| `DECOMPOSE` | Inflicts wither & decomposition |
+| `LIGHT` | Radiant damage + glowing |
+| **Valhalla Action** | **38m** light pillar + **12** spears of judgment. Post-cast causal debt (`valhallaPaybackTicks`) locks combat/movement and persists through death & Time Prison Hour 12 |
 
-### 化身術（Incarnation Arts）
-**解禁条件**: **（律法権限 かつ 第9超感覚以上）** または **（魔法士1級 かつ 第8超感覚以上）**。
-維持 **`5 Mg/s`** ＋ 40 tick ごとの自律アバターパルス（ログイン時自動再召喚）。
-* **根源の支配（`DOMINION_OF_ORIGIN`）**: 射程 **24m** の障害物／防具透過直接攻撃。
-* **地縛霊（`EARTHBOUND_SPIRIT`）**: 周囲の敵を強烈な重力で叩き落とす。
-* **バニシング（`VANISHING`）**: 射程 **8m** の対象を消滅させる。
-* **天使の罰（`ANGEL_PUNISHMENT`）**: 光天使アバターから放つ断罪の光槍。
-
----
-
-## 4. 魔界と 0.666秒の時獄（正典全12コード）
-
-* **魔界オーバーレイ（`UnderworldCatalyst`）**: 魔界の裏面律法をチャンクへ引き上げ、闇・精神系を強化し裏面律法プレッシャーを付与。周囲24m以内にクリア装備者・第10超感覚以上・**大天使／五大聖級の原作NPC** がいる場合は展開不可。
-* **0.666秒の時獄（`G` 奥義ホイール）**: **14 tick（約0.666秒）** の律法空白状態に入り、正典 **全12コード（`1〜12`）** を発動します。
-
-| 時刻 | コード名（正典） | 英語名 | 効果 |
-| :---: | :--- | :--- | :--- |
-| **1時** | **傲慢：選択改変** | Pride | 直近の安全なスナップショット座標・HPへ巻き戻す（因果債務を尊重） |
-| **2時** | **不服：絶対確率** | Disobedience | 攻撃力・移動速度上昇＋回避付与（総合回避上限 35%） |
-| **3時** | **我執：絶対不可侵** | Self-Obsession | 一時的な外部干渉への絶対不可侵 |
-| **4時** | **怠惰：無用化** | Sloth | 有害デバフのみ解除し、運動量を初期化 |
-| **5時** | **偏見：拒絶反発** | Prejudice | 異質な敵・飛翔体を外方へ拒絶反発 |
-| **6時** | **放浪：位相跳躍** | Wandering | 短距離の位相跳躍で包囲を離脱 |
-| **7時** | **否定：次撃無効** | Denial | 次に受ける単発ダメージを無効化 |
-| **8時** | **嫉妬：活力奪取** | Jealousy | 対象の活力・マジクルを奪取 |
-| **9時** | **妄想：心象具現** | Delusion | 視線先に心象エネルギー爆発を具現化 |
-| **10時** | **復讐：報復一撃** | Vengeance | 直前の被弾に応じた報復一撃 |
-| **11時** | **絶頂：限界突破** | Climax | 短時間の詠唱・出力限界突破 |
-| **12時** | **虚無：零回帰** | Nothingness | 魔界オーバーレイ・時間異常・敵飛翔体を初期化（**魔法陣2経路制限・因果債務は保持**） |
+### Incarnation Arts (4 Arts)
+**Requirements**: **(Law Authority + Sense ≥9)** OR **(Mage Grade 1 + Sense ≥8)**. Upkeep **`5 Mg/s`**.
+* **`DOMINION_OF_ORIGIN`**: **24m** obstacle/armor-piercing strike.
+* **`EARTHBOUND_SPIRIT`**: Crushing gravity slam on nearby foes.
+* **`VANISHING`**: Erases targets within **8m**.
+* **`ANGEL_PUNISHMENT`**: Condemning spear of light fired from the Angelic Avatar.
 
 ---
 
-## 5. 11の超感覚（Extra Senses）
+## 4. Underworld & 0.666s Time Prison (12 Clockwork Codes)
 
-次元移動による超感覚上昇は**次元ごとに初回1回限り・1段階ずつの `+1` 刻み**に制限されています（AFK 放置蓄積は撤去済み）。
+* **Underworld Overlay (`UnderworldCatalyst`)**: Raises inverse Underworld laws over the chunk (boosts Dark/Mental). Blocked within 24m of Clear users, Sense ≥10, or **Angels/Saints**.
+* **0.666s Time Prison (`G` Wheel)**: Enters a **14-tick (~0.666s)** lawless void and executes one of the **12 canon Clockwork Codes (`1–12`)**:
 
-| 段階 | 名称（正典） | 主な知覚・効果・覚醒条件 |
+| Hour | Code | Effect |
 | :---: | :--- | :--- |
-| **第1〜5** | 五感・共感覚 | 戦闘・詠唱等の能動熟練蓄積で上昇。第2段階で対象探知補助、第5段階で共感覚輪郭 |
-| **第6** | **時幅（Expanded Time）** | **完全「私」消去を15回達成**（HUD黄金窓同期） |
-| **第7** | **博知（量子感覚 / Broad Knowledge）** | 第6到達後に **ドリモ** または **アンダーコーダー** 到達（`+1` 刻み） |
-| **第8** | **入道（Path Entry）** | アンロッカー覚醒（または第7到達後の天国到達） |
-| **第9** | **共振（Resonance）** | 3級以上＋律法権限保持（味方共鳴ボーナス） |
-| **第10** | **無態（Formlessness）** | 第9到達後に **深淵（The Abyss）** 到達（デバフ浄化・魔界抑止） |
-| **第11** | **宮感（Palace Sense / ウルティマシステム）** | 第10超感覚 ＋ エンドゲームボス討伐（威力 **`×1.15`**） |
+| **1** | **Pride** (Choice Alteration) | Rewinds to safe snapshot position & HP (respects causal debt) |
+| **2** | **Disobedience** (Absolute Probability) | Strength, speed & evasion boost (total evasion capped at 35%) |
+| **3** | **Self-Obsession** (Inviolability) | Temporary immunity to external interference |
+| **4** | **Sloth** (Nullification) | Cleanses harmful debuffs and resets momentum |
+| **5** | **Prejudice** (Rejection) | Repels hostile mobs and projectiles outward |
+| **6** | **Wandering** (Phase Leap) | Short-range escape leap |
+| **7** | **Denial** (Next-Hit Null) | Nullifies the next single incoming hit |
+| **8** | **Jealousy** (Vitality Drain) | Drains target vitality and Magicle |
+| **9** | **Delusion** (Mental Projection) | Manifests a blast along sightline |
+| **10** | **Vengeance** (Retaliation) | Retaliatory strike scaled to recent damage taken |
+| **11** | **Climax** (Limit Break) | Brief cast speed & output surge |
+| **12** | **Nothingness** (Return to Zero) | Resets Underworld overlays, time anomalies & enemy projectiles (**preserves Magic Circles & causal debt**) |
+
+---
+
+## 5. Eleven Extra Senses
+
+Dimension breakthroughs advance **once per dimension, `+1` stage at a time** (zero AFK idling).
+
+| Stage | Name | Perception / Unlock Condition |
+| :---: | :--- | :--- |
+| **1–5** | Five Senses & Synesthesia | Active combat/casting mastery (Stage 2 target aid, Stage 5 synesthetic outlines) |
+| **6** | **Expanded Time** | **15 Perfect Self-Erasures** (syncs HUD golden window) |
+| **7** | **Broad Knowledge** (Quantum Sense) | Enter **Dreamo** or **Under Coder** after Stage 6 |
+| **8** | **Path Entry** | Awaken **Unlocker** (or enter Heaven after Stage 7) |
+| **9** | **Resonance** | Grade ≤3 + Law Authority (ally resonance bonus) |
+| **10** | **Formlessness** | Enter **The Abyss** after Stage 9 (debuff cleanse / Underworld suppression) |
+| **11** | **Palace Sense** (Ultima System) | Stage 10 + Grade 1 + License + Unlocker + Endgame Boss kill (**`×1.15`** power) |
